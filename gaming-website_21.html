@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusNews — Portal de Notícias de Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#111318;--bg2:#1c1f26;--bg3:#252930;--bg4:#2e3340;
+  --accent:#7c6fff;--accent2:#f06292;--accent3:#29d9c2;--accent4:#f59e0b;
+  --text:#e2e4e9;--text2:#8b909e;--text3:#555b6b;
+  --card:#1c1f26;--card2:#252930;
+  --border:#2e3340;--border2:#3d4454;
+  --success:#22c55e;--warn:#f59e0b;--danger:#ef4444;
+  --font-display:'Orbitron',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+/* ─── TEMA CLARO ─── */
+[data-theme="light"]{
+  --bg:#f0f2f5;--bg2:#ffffff;--bg3:#e4e8ef;--bg4:#d6dce8;
+  --accent:#4f46e5;--accent2:#e11d48;--accent3:#0891b2;--accent4:#d97706;
+  --text:#0f172a;--text2:#475569;--text3:#94a3b8;
+  --card:#ffffff;--card2:#f8fafc;
+  --border:#cbd5e1;--border2:#94a3b8;
+  --success:#16a34a;--warn:#d97706;--danger:#dc2626;
+}
+/* ─── TEMA ESCURO ─── */
+[data-theme="dark"]{
+  --bg:#111318;--bg2:#1c1f26;--bg3:#252930;--bg4:#2e3340;
+  --accent:#7c6fff;--accent2:#f06292;--accent3:#29d9c2;--accent4:#f59e0b;
+  --text:#e2e4e9;--text2:#8b909e;--text3:#555b6b;
+  --card:#1c1f26;--card2:#252930;
+  --border:#2e3340;--border2:#3d4454;
+}
+[data-theme="steam"]{
+  --bg:#171a21;--bg2:#1b2838;--bg3:#2a475e;--bg4:#1e3a52;
+  --accent:#1b9bf0;--accent2:#66c0f4;--accent3:#a3d9ff;--accent4:#f59e0b;
+  --text:#c6d4df;--text2:#8fa0b4;--text3:#4a6a80;
+  --card:#1e2d3d;--card2:#253548;
+  --border:#2a4a63;--border2:#3b6080;
+}
+[data-theme="xbox"]{
+  --bg:#0a0f0a;--bg2:#0f1a0f;--bg3:#152015;--bg4:#1a2a1a;
+  --accent:#107c10;--accent2:#52b043;--accent3:#9aff9a;--accent4:#f59e0b;
+  --text:#e8f0e8;--text2:#88aa88;--text3:#446644;
+  --card:#0d180d;--card2:#132013;
+  --border:#1e3a1e;--border2:#2d542d;
+}
+[data-theme="playstation"]{
+  --bg:#07071a;--bg2:#06061f;--bg3:#0c0c32;--bg4:#12123c;
+  --accent:#003791;--accent2:#0070cc;--accent3:#00a8ff;--accent4:#f59e0b;
+  --text:#dce6f0;--text2:#7a90b0;--text3:#3a5070;
+  --card:#0a0a28;--card2:#0e0e36;
+  --border:#1a1a58;--border2:#282880;
+}
+[data-theme="switch"]{
+  --bg:#1a0a0a;--bg2:#200d0d;--bg3:#2e1010;--bg4:#3a1414;
+  --accent:#e4000f;--accent2:#ff6b6b;--accent3:#ffd700;--accent4:#f59e0b;
+  --text:#f5e8e8;--text2:#c09090;--text3:#805050;
+  --card:#200e0e;--card2:#2a1212;
+  --border:#421818;--border2:#642222;
+}
+
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);min-height:100vh;overflow-x:hidden;transition:background .4s,color .3s}
+*{transition:background-color .3s,border-color .3s,color .2s}
+.article-card,.news-row,.sidebar-widget,.stat-card,.table-wrap,.form-wrap,.hero-side-card,.comment-item,.comment-form,.reader-emoji-hero{transition:background-color .3s,border-color .3s,transform .22s,box-shadow .22s !important}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* ─── THEME SWITCHER ─── */
+#theme-switcher{display:flex;gap:6px;align-items:center;margin-right:8px}
+.theme-btn{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .2s;position:relative;flex-shrink:0}
+.theme-btn:hover{transform:scale(1.15)}
+.theme-btn.active{border-color:var(--text);box-shadow:0 0 0 2px var(--accent)}
+.theme-btn[data-t="dark"]{background:linear-gradient(135deg,#111318,#7c6fff)}
+.theme-btn[data-t="light"]{background:linear-gradient(135deg,#f0f2f5,#4f46e5);border-color:#cbd5e1}
+.theme-btn[data-t="steam"]{background:linear-gradient(135deg,#1b9bf0,#1b2838)}
+.theme-btn[data-t="xbox"]{background:linear-gradient(135deg,#107c10,#52b043)}
+.theme-btn[data-t="playstation"]{background:linear-gradient(135deg,#003791,#0070cc)}
+.theme-btn[data-t="switch"]{background:linear-gradient(135deg,#e4000f,#0000ff)}
+.theme-sep{width:1px;height:20px;background:var(--border);margin:0 4px}
+.theme-tooltip{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 20px;font-size:13px;color:var(--text);display:flex;align-items:center;gap:10px;z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s;white-space:nowrap}
+.theme-tooltip.show{opacity:1}
+
+/* ─── TOPBAR ─── */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(7,7,26,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1280px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.logo{font-family:var(--font-display);font-size:18px;font-weight:900;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;gap:2px}
+.logo-n{color:var(--accent)}
+.logo-x{color:var(--accent2)}
+.logo-rest{color:var(--text)}
+.ticker{flex:1;margin:0 32px;overflow:hidden;height:22px;position:relative}
+.ticker-inner{display:flex;gap:0;white-space:nowrap;animation:tick 40s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+.ticker-item{font-size:11px;font-family:var(--font-mono);color:var(--text2);padding:0 32px;cursor:pointer}
+.ticker-item:hover{color:var(--accent)}
+.ticker-sep{color:var(--accent);font-size:11px}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.top-nav{display:flex;gap:4px;align-items:center}
+.nav-btn{background:none;border:none;color:var(--text2);font-family:var(--font-body);font-size:13px;padding:7px 13px;border-radius:6px;cursor:pointer;transition:all .2s}
+.nav-btn:hover,.nav-btn.active{background:var(--bg4);color:var(--text)}
+.admin-btn{background:var(--accent);color:#fff;border:none;font-family:var(--font-display);font-size:10px;letter-spacing:1px;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all .2s}
+.admin-btn:hover{background:#5a52ee;transform:translateY(-1px)}
+
+/* ─── LAYOUT ─── */
+#main{padding-top:60px;min-height:100vh}
+.view{display:none;animation:fadeUp .28s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page-wrap{max-width:1280px;margin:0 auto;padding:40px 24px}
+
+/* ─── HERO MAGAZINE LAYOUT ─── */
+#hero-section{width:100%;background:var(--bg);border-bottom:1px solid var(--border);padding-bottom:0}
+
+/* Top leaderboard ad bar */
+#hero-topbar-ad{background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 24px;min-height:56px}
+.ad-label-inline{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text3);flex-shrink:0;text-transform:uppercase}
+
+/* Hero grid: main featured + stack of 3 + sidebar */
+.hero-magazine{display:grid;grid-template-columns:1fr 300px 260px;grid-template-rows:auto auto;gap:0;max-width:100%;min-height:480px}
+
+/* MAIN featured card (tall, left) */
+.hero-main-card{grid-column:1;grid-row:1/3;position:relative;overflow:hidden;cursor:pointer;min-height:480px}
+.hero-main-card-img{position:absolute;inset:0;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:100px}
+.hero-main-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-main-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.5) 40%,rgba(0,0,0,.1) 100%)}
+.hero-main-content{position:absolute;bottom:0;left:0;right:0;padding:28px 28px 24px}
+.hero-main-eyebrow{font-family:var(--font-mono);font-size:9px;letter-spacing:3px;color:var(--accent2);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hero-main-eyebrow::before{content:'';width:16px;height:1px;background:var(--accent2)}
+.hero-main-tag-row{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.hero-main-title{font-family:var(--font-display);font-size:clamp(18px,2.2vw,30px);font-weight:700;line-height:1.18;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.8);margin-bottom:10px;letter-spacing:.2px}
+.hero-main-excerpt{font-size:13px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-main-meta{font-size:11px;color:rgba(255,255,255,.5);font-family:var(--font-mono);margin-bottom:14px}
+.hero-main-btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;border:none;font-size:12px;font-weight:500;padding:8px 18px;border-radius:6px;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.hero-main-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.hero-main-card:hover .hero-main-title{color:var(--accent3)}
+
+/* CAROUSEL strip (center column) — vertical stack of 3 */
+.hero-carousel-col{grid-column:2;grid-row:1/3;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:10px;padding:10px;overflow:hidden;background:var(--bg)}
+.hero-strip-item{flex:1;position:relative;overflow:hidden;cursor:pointer;border-radius:10px;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:flex-end;transition:border-color .2s,transform .2s,box-shadow .2s;min-height:0}
+.hero-strip-item:hover{border-color:var(--accent);transform:translateX(-2px);box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.hero-strip-img{position:absolute;inset:0;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:36px}
+.hero-strip-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-strip-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.2) 60%,transparent 100%)}
+.hero-strip-content{position:relative;padding:10px 12px}
+.hero-strip-title{font-size:12px;font-weight:600;color:#fff;line-height:1.35;text-shadow:0 1px 6px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+.hero-strip-item:hover .hero-strip-title{color:var(--accent3);text-decoration:none}
+
+/* RIGHT SIDEBAR: ticker + ad + quick links */
+.hero-sidebar-col{grid-column:3;grid-row:1/3;border-left:1px solid var(--border);display:flex;flex-direction:column;background:var(--bg2)}
+.hero-sb-section{padding:10px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
+.hero-sb-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--accent);margin-bottom:6px;margin-left:4px;text-transform:uppercase}
+.hero-sb-item{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:var(--card);transition:border-color .18s,background .18s}
+.hero-sb-item:hover{border-color:var(--accent);background:var(--card2)}
+.hero-sb-item:hover .hero-sb-item-title{color:var(--accent)}
+.hero-sb-num{font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--border2);min-width:20px;line-height:1.3;margin-top:1px;flex-shrink:0}
+
+.hero-sb-item-title{font-size:12px;font-weight:500;line-height:1.4;color:var(--text);transition:color .18s}
+/* Sidebar ad slot */
+.hero-sb-ad{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:8px}
+
+/* Bottom banner — full width below the hero grid */
+#hero-bottom-banner{border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 24px;min-height:60px;background:var(--bg2)}
+
+/* Carousel dot nav on main card */
+.hero-carousel-nav{position:absolute;bottom:24px;right:24px;display:flex;gap:5px;z-index:10;pointer-events:all}
+.hcdot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .22s;border:none;padding:0}
+.hcdot.active{background:#fff;width:20px;border-radius:3px}
+.carousel-progress{position:absolute;bottom:0;left:0;height:3px;background:var(--accent);z-index:11;pointer-events:none}
+
+@media(max-width:1100px){.hero-magazine{grid-template-columns:1fr 260px}.hero-sidebar-col{display:none}}
+@media(max-width:760px){.hero-magazine{grid-template-columns:1fr}.hero-carousel-col{display:none}.hero-main-card{min-height:320px}}
+
+/* ─── ARTICLE TAGS ─── */
+.article-tag{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:1px;padding:3px 9px;border-radius:4px;text-transform:uppercase}
+.tag-noticia{background:rgba(108,99,255,.2);color:#a78bfa}
+.tag-review{background:rgba(34,197,94,.2);color:#4ade80}
+.tag-analise{background:rgba(245,158,11,.2);color:#fbbf24}
+.tag-preview{background:rgba(67,232,216,.2);color:#2dd4bf}
+.tag-rumor{background:rgba(239,68,68,.2);color:#f87171}
+.tag-especial{background:rgba(255,101,132,.2);color:#fb7185}
+.tag-guia{background:rgba(147,197,114,.2);color:#86efac}
+.read-more-btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;border:none;font-family:var(--font-body);font-size:13px;font-weight:500;padding:10px 22px;border-radius:7px;cursor:pointer;transition:all .2s;margin-top:20px}
+.read-more-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+
+/* ─── SECTION HEADER ─── */
+.sec-header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.sec-title{font-family:var(--font-display);font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+.sec-title span{color:var(--accent)}
+.sec-line{flex:1;height:1px;background:linear-gradient(to right,var(--border2),transparent)}
+.sec-link{font-size:12px;color:var(--accent);cursor:pointer;font-family:var(--font-mono);white-space:nowrap}
+.sec-link:hover{text-decoration:underline}
+
+/* ─── ARTICLE CARDS ─── */
+.articles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.article-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .24s;display:flex;flex-direction:column}
+.article-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 16px 48px rgba(108,99,255,.2)}
+.article-card-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden}
+.card-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 3px,rgba(0,0,0,.06) 3px,rgba(0,0,0,.06) 4px)}
+.article-card-body{padding:14px 16px;flex:1;display:flex;flex-direction:column}
+.article-card-tag{margin-bottom:8px}
+.article-card-title{font-size:14px;font-weight:600;line-height:1.45;margin-bottom:8px;color:var(--text);flex:1}
+.article-card-excerpt{font-size:12px;color:var(--text2);line-height:1.55;height:37px;overflow:hidden}
+.article-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.article-card-meta{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+.article-card-read{font-size:11px;color:var(--accent)}
+.card-badge-hot{position:absolute;top:10px;right:10px;background:var(--accent2);color:#fff;font-size:9px;font-weight:700;padding:3px 7px;border-radius:4px;letter-spacing:1px}
+.card-badge-dest{position:absolute;top:10px;left:10px;background:var(--accent4);color:#000;font-size:9px;font-weight:700;padding:3px 7px;border-radius:4px;letter-spacing:1px}
+
+/* ─── LATEST NEWS LIST (home) ─── */
+.latest-list{display:flex;flex-direction:column;gap:12px}
+.latest-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;display:grid;grid-template-columns:180px 1fr;min-height:110px;transition:border-color .2s,background .2s,box-shadow .2s}
+.latest-card:hover{border-color:var(--accent);background:var(--card2);box-shadow:0 4px 24px rgba(0,0,0,.25)}
+.latest-card:hover .latest-card-title{color:var(--accent)}
+.latest-card-img{position:relative;overflow:hidden;flex-shrink:0;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:40px}
+.latest-card-img img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.latest-card-img .card-scanlines{position:absolute;inset:0}
+.latest-card-badges{position:absolute;top:8px;left:8px;display:flex;gap:4px;z-index:1}
+.latest-card-body{padding:14px 18px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.latest-card-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.latest-card-title{font-size:15px;font-weight:600;line-height:1.4;color:var(--text);transition:color .2s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.latest-card-excerpt{font-size:12px;color:var(--text2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.latest-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:2px;flex-wrap:wrap;gap:6px}
+.latest-card-meta{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+.latest-card-read{font-size:12px;font-weight:500;color:var(--accent);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.latest-card-read:hover{text-decoration:underline}
+@media(max-width:600px){.latest-card{grid-template-columns:100px 1fr;min-height:90px}.latest-card-body{padding:10px 12px}}
+
+/* ─── HOME LAYOUT ─── */
+.home-grid{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
+.home-main{}
+.home-sidebar{}
+.sidebar-widget{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}
+.widget-title{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:2px;color:var(--accent);margin-bottom:16px;text-transform:uppercase}
+.top-article{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.top-article:last-child{border-bottom:none;padding-bottom:0}
+.top-article:hover .top-art-title{color:var(--accent)}
+.top-num{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--border2);min-width:28px;margin-top:2px}
+.top-art-title{font-size:12px;font-weight:500;line-height:1.45;color:var(--text);transition:color .2s}
+.top-art-tag{margin-top:5px}
+.cat-pill-row{display:flex;flex-wrap:wrap;gap:6px}
+.cat-pill{background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:11px;padding:5px 12px;border-radius:20px;cursor:pointer;transition:all .2s;font-family:var(--font-mono)}
+.cat-pill:hover,.cat-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.stat-mini{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat-mini:last-child{border-bottom:none}
+.stat-mini-label{font-size:12px;color:var(--text2)}
+.stat-mini-val{font-family:var(--font-display);font-size:14px;color:var(--accent)}
+
+/* ─── CATALOG / NEWS PAGE ─── */
+.search-row{display:flex;gap:12px;margin-bottom:24px}
+.search-input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-family:var(--font-body);font-size:14px;outline:none;transition:border .2s}
+.search-input::placeholder{color:var(--text3)}
+.search-input:focus{border-color:var(--accent)}
+.form-select{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:9px 13px;color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;cursor:pointer}
+.form-select:focus{border-color:var(--accent)}
+.form-select option{background:var(--bg2)}
+.type-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.news-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.news-row{background:var(--card);border-bottom:1px solid var(--border);padding:8px 12px;display:grid;grid-template-columns:64px 1fr max-content;gap:10px;cursor:pointer;transition:background .15s;align-items:center}
+.news-row:last-child{border-bottom:none}
+.news-row:hover{background:var(--card2)}
+.news-row:hover .news-row-title{color:var(--accent)}
+.news-row-thumb{width:64px;height:44px;border-radius:5px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--bg3);font-size:20px}
+.news-row-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.news-row-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.news-row-top{display:flex;gap:6px;align-items:center}
+.news-row-title{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s;line-height:1.3}
+.news-row-sub{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+.news-row-meta{font-size:10px;color:var(--text3);font-family:var(--font-mono);white-space:nowrap;flex-shrink:0}
+.news-row-side{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.news-row-arrow{color:var(--text3);font-size:13px;transition:color .15s;line-height:1}
+.news-row:hover .news-row-arrow{color:var(--accent)}
+.pagination{display:flex;gap:6px;justify-content:center;margin-top:28px}
+.page-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text2);border-radius:6px;padding:7px 13px;cursor:pointer;font-size:13px;transition:all .2s}
+.page-btn:hover,.page-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ─── ARTICLE READER ─── */
+#reader-view{display:none}
+#reader-view.active{display:block}
+.reader-wrap{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.reader-back{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--text2);font-size:13px;cursor:pointer;margin-bottom:28px;padding:0;transition:color .2s;font-family:var(--font-body)}
+.reader-back:hover{color:var(--accent)}
+.reader-eyebrow{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.reader-title{font-family:var(--font-display);font-size:clamp(20px,3vw,36px);font-weight:700;line-height:1.2;letter-spacing:.3px;margin-bottom:16px}
+.reader-meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--border);margin-bottom:28px}
+.reader-meta span{font-size:12px;color:var(--text3);font-family:var(--font-mono)}
+.reader-emoji-hero{font-size:80px;text-align:center;padding:32px;background:var(--card2);border:1px solid var(--border);border-radius:12px;margin-bottom:28px;line-height:1}
+.reader-body{font-size:15px;line-height:1.85;color:var(--text2)}
+.reader-body p{margin-bottom:18px}
+.reader-body h3{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--text);margin:28px 0 12px;letter-spacing:.5px}
+.reader-body blockquote{border-left:3px solid var(--accent);padding-left:18px;margin:20px 0;color:var(--text2);font-style:italic;font-size:15px}
+.reader-body .score-box{background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:16px 20px;margin:20px 0;display:flex;align-items:center;gap:16px}
+.score-number{font-family:var(--font-display);font-size:40px;font-weight:700;color:var(--accent)}
+.score-label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-family:var(--font-mono)}
+.score-text{font-size:13px;color:var(--text2);margin-top:4px}
+.reader-related{margin-top:40px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
+
+/* ─── COMMENTS ─── */
+.comments-section{margin-top:36px;padding-top:28px;border-top:1px solid var(--border)}
+.comment-form{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:20px}
+.comment-textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:10px 13px;color:var(--text);font-family:var(--font-body);font-size:13px;resize:vertical;min-height:72px;outline:none;transition:border .2s}
+.comment-textarea:focus{border-color:var(--accent)}
+.comment-name{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:9px 13px;color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;transition:border .2s;margin-bottom:10px}
+.comment-name:focus{border-color:var(--accent)}
+.comment-item{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:14px;margin-bottom:10px}
+.comment-author{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.comment-text{font-size:13px;color:var(--text2);line-height:1.55}
+.comment-date{font-size:11px;color:var(--text3);font-family:var(--font-mono);margin-top:6px}
+
+/* ─── BTN ─── */
+.btn{border:none;font-family:var(--font-body);font-size:13px;font-weight:500;padding:9px 20px;border-radius:7px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#5a52ee;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-outline:hover{background:var(--bg4);border-color:var(--accent)}
+.btn-danger{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3)}
+.btn-danger:hover{background:rgba(239,68,68,.25)}
+.btn-sm{padding:6px 14px;font-size:12px}
+
+/* ─── MODAL ─── */
+#modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(4px);z-index:2000;align-items:center;justify-content:center;padding:20px}
+#modal-overlay.open{display:flex}
+#modal{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;animation:fadeUp .28s ease}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border)}
+.modal-hdr h2{font-family:var(--font-display);font-size:16px;font-weight:600}
+.close-btn{background:none;border:none;color:var(--text2);font-size:22px;cursor:pointer;line-height:1;padding:4px}
+.close-btn:hover{color:var(--text)}
+.modal-bdy{padding:24px}
+
+/* ─── ADMIN ─── */
+#admin-view{display:none}
+#admin-view.active{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 60px)}
+.admin-sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto}
+.admin-logo{padding:0 18px 18px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.admin-logo p{font-family:var(--font-display);font-size:10px;color:var(--accent);letter-spacing:2px;margin-top:4px}
+.sidebar-nav{display:flex;flex-direction:column;gap:2px;padding:0 8px}
+.side-btn{background:none;border:none;color:var(--text2);font-family:var(--font-body);font-size:13px;padding:8px 12px;border-radius:6px;cursor:pointer;text-align:left;transition:all .2s;display:flex;align-items:center;gap:8px;width:100%}
+.side-btn:hover,.side-btn.active{background:var(--bg4);color:var(--text)}
+.side-btn.active{border-left:2px solid var(--accent);padding-left:10px}
+.admin-content{padding:28px;overflow-y:auto}
+.admin-panel{display:none}
+.admin-panel.active{display:block;animation:fadeUp .22s ease}
+.admin-toprow{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.admin-title{font-family:var(--font-display);font-size:17px;font-weight:600}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:26px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px}
+.stat-card-n{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--accent)}
+.stat-card-l{font-size:12px;color:var(--text2);margin-top:4px}
+.stat-card.c2 .stat-card-n{color:var(--accent2)}
+.stat-card.c3 .stat-card-n{color:var(--accent3)}
+.stat-card.c4 .stat-card-n{color:var(--accent4)}
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{background:var(--bg3);font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);font-family:var(--font-mono)}
+.data-table td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--bg3)}
+.tbl-actions{display:flex;gap:7px}
+.form-wrap{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:11px;color:var(--text2);font-weight:500;text-transform:uppercase;letter-spacing:.5px;font-family:var(--font-mono)}
+.form-input,.form-textarea,.f-select{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:9px 12px;color:var(--text);font-family:var(--font-body);font-size:13px;outline:none;transition:border .2s;width:100%}
+.form-input:focus,.form-textarea:focus,.f-select:focus{border-color:var(--accent)}
+.form-textarea{resize:vertical;min-height:90px}
+.f-select option{background:var(--bg2)}
+.form-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;grid-column:1/-1}
+.emoji-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ep-btn{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:6px;font-size:20px;cursor:pointer;transition:all .15s;line-height:1}
+.ep-btn:hover,.ep-btn.selected{background:var(--bg4);border-color:var(--accent)}
+.form-title{font-size:14px;font-weight:600;margin-bottom:18px;color:var(--text)}
+.empty{text-align:center;padding:50px 20px;color:var(--text3)}
+.empty-icon{font-size:40px;margin-bottom:10px}
+.empty p{font-size:14px}
+
+/* ─── TOAST ─── */
+#toast{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast-msg{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:11px 16px;font-size:13px;color:var(--text);display:flex;align-items:center;gap:8px;animation:toastIn .28s ease;max-width:280px}
+.toast-msg.success{border-color:var(--success);background:rgba(34,197,94,.1)}
+.toast-msg.error{border-color:var(--danger);background:rgba(239,68,68,.1)}
+@keyframes toastIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+
+
+/* ─── AD SLOTS ─── */
+/* Side columns removed — ads now inline */
+/* Inline ad slot base */
+.ad-slot{position:relative;overflow:hidden;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px dashed var(--border2);transition:border-color .2s}
+.ad-slot.has-ad{background:transparent;border:none}
+.ad-slot-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;padding:12px}
+.ad-slot-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase}
+.ad-slot-size{font-size:10px;color:var(--border2);font-family:var(--font-mono)}
+.ad-slot-icon{font-size:20px;opacity:.4}
+/* Side column slots: 160×600 */
+.ad-side{width:160px;height:320px}
+/* ─── SIDE AD COLUMNS (inline, not fixed) ─── */
+/* Outer wrapper wraps content + two side ad columns */
+.content-with-ads{display:grid;grid-template-columns:200px 1fr 200px;gap:0;align-items:start;width:100%}
+.ad-col-side{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 10px;position:sticky;top:80px}
+.ad-col-side .ad-label-inline{margin-bottom:4px;text-align:center}
+.ad-side-slot{width:180px;border-radius:8px;overflow:hidden;background:var(--bg3);border:1px dashed var(--border2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;min-height:476px;transition:border-color .2s}
+.ad-side-slot.has-ad{background:transparent;border:none;padding:0;width:200px}
+.ad-side-slot .ad-slot-label{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase}
+.ad-side-slot .ad-slot-size{font-size:9px;color:var(--border2);font-family:var(--font-mono)}
+.ad-side-slot .ad-slot-icon{font-size:18px;opacity:.35}
+/* second slot below */
+/* hide side cols on small screens */
+@media(max-width:1100px){.content-with-ads{grid-template-columns:1fr}.ad-col-side{display:none}}
+
+/* Leaderboard: 728×90 */
+.ad-leaderboard{width:100%;max-width:728px;height:90px;margin:32px auto}
+/* Rectangle: 300×250 */
+.ad-rectangle{width:100%;height:250px}
+/* In-list native ad */
+.ad-native-row{background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 12px;display:grid;grid-template-columns:64px 1fr max-content;gap:10px;align-items:center;min-height:0}
+.ad-native-label{font-family:var(--font-mono);font-size:9px;letter-spacing:1px;color:var(--text3);background:var(--bg4);padding:1px 5px;border-radius:3px;text-transform:uppercase;white-space:nowrap}
+.ad-native-body{min-width:0}
+.ad-native-thumb{width:64px;height:44px;border-radius:6px;overflow:hidden;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:18px}
+/* Admin ad panel */
+.ad-preview-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:16px;display:flex;align-items:center;justify-content:center;min-height:80px;font-size:12px;color:var(--text3);font-family:var(--font-mono);text-align:center;margin-top:8px;overflow:hidden}
+.ad-toggle{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.toggle-switch{position:relative;width:36px;height:20px;cursor:pointer}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:var(--border2);border-radius:10px;transition:.25s}
+.toggle-slider:before{content:'';position:absolute;width:14px;height:14px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.25s}
+.toggle-switch input:checked+.toggle-slider{background:var(--accent)}
+.toggle-switch input:checked+.toggle-slider:before{transform:translateX(16px)}
+
+
+
+/* ─── ADMIN LOGIN ─── */
+#admin-login-overlay{display:none;position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);align-items:center;justify-content:center}
+#admin-login-overlay.open{display:flex}
+.login-box{background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:40px 36px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:0;animation:fadeUp .3s ease;position:relative}
+.login-logo{font-family:var(--font-display);font-size:22px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+.login-subtitle{font-size:12px;color:var(--text3);font-family:var(--font-mono);letter-spacing:1px;margin-bottom:28px}
+.login-field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.login-label{font-size:11px;color:var(--text2);font-weight:500;text-transform:uppercase;letter-spacing:.5px;font-family:var(--font-mono)}
+.login-input{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--text);font-family:var(--font-body);font-size:14px;outline:none;transition:border .2s;width:100%}
+.login-input:focus{border-color:var(--accent)}
+.login-btn{background:var(--accent);color:#fff;border:none;font-family:var(--font-display);font-size:12px;letter-spacing:1px;padding:13px;border-radius:8px;cursor:pointer;transition:all .2s;margin-top:8px;width:100%}
+.login-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.login-error{font-size:12px;color:var(--danger);font-family:var(--font-mono);text-align:center;min-height:16px;margin-top:8px}
+.login-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;line-height:1}
+.login-close:hover{color:var(--text)}
+.login-hint{font-size:11px;color:var(--text3);font-family:var(--font-mono);text-align:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+
+/* ─── FOOTER ─── */
+#site-footer{background:var(--bg2);border-top:1px solid var(--border);margin-top:0}
+.footer-top{max-width:1280px;margin:0 auto;padding:48px 24px 32px;display:grid;grid-template-columns:280px 1fr;gap:48px}
+.footer-brand{}
+.footer-logo{font-family:var(--font-display);font-size:20px;font-weight:900;letter-spacing:2px;margin-bottom:10px;display:inline-block}
+.footer-tagline{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:20px;max-width:240px}
+.footer-socials{display:flex;gap:8px}
+.footer-social-btn{background:var(--bg3);border:1px solid var(--border);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .2s;text-decoration:none}
+.footer-social-btn:hover{border-color:var(--accent);background:var(--bg4);transform:translateY(-2px)}
+.footer-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.footer-col-title{font-family:var(--font-display);font-size:10px;font-weight:600;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.footer-link{display:block;font-size:13px;color:var(--text2);text-decoration:none;padding:4px 0;cursor:pointer;transition:color .18s}
+.footer-link:hover{color:var(--accent)}
+.footer-mid{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 24px;display:flex;align-items:center;justify-content:center;gap:16px;background:var(--bg3)}
+.footer-mid .ad-label-inline{flex-shrink:0}
+.footer-bottom{max-width:1280px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:11px;color:var(--text3);font-family:var(--font-mono)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:11px;color:var(--text3);text-decoration:none;font-family:var(--font-mono);cursor:pointer;transition:color .18s}
+.footer-legal a:hover{color:var(--accent)}
+.footer-theme-row{display:flex;gap:6px;align-items:center}
+@media(max-width:900px){.footer-top{grid-template-columns:1fr}.footer-cols{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-cols{grid-template-columns:1fr}.footer-bottom{flex-direction:column;text-align:center}}
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .home-grid{grid-template-columns:1fr}.home-sidebar{display:none}
+  #admin-view.active{grid-template-columns:1fr}.admin-sidebar{display:none}
+  .form-grid{grid-template-columns:1fr}
+  #carousel{max-height:340px}
+  .carousel-btn{width:34px;height:34px;font-size:14px}
+}
+@media(max-width:600px){
+  .ticker{display:none}
+  .news-row{grid-template-columns:48px 1fr max-content}.news-row-thumb{width:48px;height:36px}.news-row-side{display:none}
+  #carousel{max-height:240px}
+  .slide-excerpt{display:none}
+  .carousel-btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── TOPBAR ─── -->
+<div id="topbar">
+  <div class="topbar-inner">
+    <div class="logo" onclick="showView('home')">
+      <span class="logo-n">N</span><span class="logo-x">X</span><span class="logo-rest">NEWS</span>
+    </div>
+    <div class="ticker" id="ticker-wrap">
+      <div class="ticker-inner" id="ticker"></div>
+    </div>
+    <div class="top-nav">
+      <button class="nav-btn active" id="nav-home" onclick="showView('home')">Início</button>
+      <button class="nav-btn" id="nav-news" onclick="showView('news')">Notícias</button>
+      <button class="nav-btn" id="nav-reviews" onclick="showView('reviews-page')">Reviews</button>
+      <div class="theme-sep"></div>
+      <div id="theme-switcher" title="Trocar tema">
+        <button class="theme-btn active" data-t="dark"  onclick="setTheme('dark',this)"  title="Escuro"></button>
+        <button class="theme-btn" data-t="light" onclick="setTheme('light',this)" title="Claro"></button>
+        <button class="theme-btn" data-t="steam"   onclick="setTheme('steam',this)"   title="Steam"></button>
+        <button class="theme-btn" data-t="xbox"    onclick="setTheme('xbox',this)"    title="Xbox"></button>
+        <button class="theme-btn" data-t="playstation" onclick="setTheme('playstation',this)" title="PlayStation"></button>
+        <button class="theme-btn" data-t="switch"  onclick="setTheme('switch',this)"  title="Nintendo Switch"></button>
+      </div>
+      <div class="theme-sep"></div>
+      <button class="admin-btn" onclick="toggleAdmin()">⚙ ADMIN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIN ─── -->
+<div id="main">
+
+  <!-- HOME VIEW -->
+  <div class="view active" id="home-view">
+    <!-- HERO MAGAZINE -->
+    <div id="hero-section">
+      <div id="hero-topbar-ad">
+        <span class="ad-label-inline">PUBLICIDADE</span>
+        <div class="ad-slot" id="ad-slot-leaderboard-hero" style="flex:1;max-width:728px;height:50px">
+          <div class="ad-slot-placeholder"><div class="ad-slot-icon" style="font-size:14px">📢</div><div class="ad-slot-label">728 × 90 — Leaderboard</div></div>
+        </div>
+      </div>
+      <div class="hero-magazine">
+        <div class="hero-main-card" id="hero-main-card">
+          <div class="hero-main-card-img" id="hero-main-img"><span>📰</span></div>
+          <div class="hero-main-overlay"></div>
+          <div class="hero-main-content" id="hero-main-content"></div>
+          <div class="hero-carousel-nav" id="hero-carousel-nav"></div>
+          <div class="carousel-progress" id="carousel-progress"></div>
+        </div>
+        <div class="hero-carousel-col" id="hero-strip"></div>
+        <div class="hero-sidebar-col">
+          <div class="hero-sb-section">
+            <div class="hero-sb-label">🔥 Mais Lidos</div>
+            <div id="hero-sb-top"></div>
+          </div>
+          <div class="hero-sb-ad">
+            <div class="ad-label-inline">PUBLICIDADE</div>
+            <div class="ad-slot ad-rectangle" id="ad-slot-sidebar" style="width:100%;height:200px">
+              <div class="ad-slot-placeholder"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">300 × 250</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="hero-bottom-banner">
+        <span class="ad-label-inline">PUBLICIDADE</span>
+        <div class="ad-slot" id="ad-slot-bottom-banner" style="flex:1;max-width:900px;height:44px">
+          <div class="ad-slot-placeholder"><div class="ad-slot-icon" style="font-size:12px">📢</div><div class="ad-slot-label">Banner horizontal — 900 × 60</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME BODY -->
+    <div class="content-with-ads">
+      <div class="ad-col-side">
+        <div class="ad-label-inline" style="margin-bottom:8px">Publicidade</div>
+        <div class="ad-side-slot" id="ad-side-home-l-top"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div></div>
+      </div>
+      <div style="min-width:0;overflow:hidden">
+        <div class="page-wrap" style="padding:40px 16px">
+          <div class="home-grid">
+            <div class="home-main">
+              <div class="sec-header" style="margin-bottom:20px">
+                <div class="sec-title">ÚLTIMAS <span>NOTÍCIAS</span></div>
+                <div class="sec-line"></div>
+                <span class="sec-link" onclick="showView('news')">Ver todas →</span>
+              </div>
+              <div id="home-latest" class="latest-list"></div>
+              <div style="display:flex;flex-direction:column;align-items:center;margin:36px 0 0">
+                <div class="ad-label-inline" style="margin-bottom:4px">PUBLICIDADE</div>
+                <div class="ad-slot ad-leaderboard" id="ad-slot-leaderboard"><div class="ad-slot-placeholder"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">728 × 90</div></div></div>
+              </div>
+              <div class="sec-header" style="margin-top:36px;margin-bottom:20px">
+                <div class="sec-title"><span>REVIEWS</span> RECENTES</div>
+                <div class="sec-line"></div>
+                <span class="sec-link" onclick="showView('reviews-page')">Ver todas →</span>
+              </div>
+              <div id="home-reviews" class="articles-grid"></div>
+            </div>
+            <div class="home-sidebar">
+              <div class="sidebar-widget"><div class="widget-title">🔥 Mais Lidos</div><div id="widget-top"></div></div>
+              <div class="sidebar-widget"><div class="widget-title">📂 Categorias</div><div class="cat-pill-row" id="widget-cats"></div></div>
+              <div class="sidebar-widget" style="padding:12px">
+                <div class="ad-label-inline" style="margin-bottom:6px;text-align:center">PUBLICIDADE</div>
+                <div class="ad-slot ad-rectangle" id="ad-slot-sidebar-home" style="width:100%;height:200px"><div class="ad-slot-placeholder"><div class="ad-slot-icon">📢</div><div class="ad-slot-size">300 × 250</div></div></div>
+              </div>
+              <div class="sidebar-widget"><div class="widget-title">📊 Estatísticas</div><div id="widget-stats"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ad-col-side">
+        <div class="ad-label-inline" style="margin-bottom:8px">Publicidade</div>
+        <div class="ad-side-slot" id="ad-side-home-r-top"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS VIEW -->
+  <div class="view" id="news-view">
+    <div class="content-with-ads">
+      <div class="ad-col-side">
+        <div class="ad-label-inline" style="margin-bottom:8px">Publicidade</div>
+        <div class="ad-side-slot" id="ad-side-news-l-top"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div></div>
+      </div>
+      <div style="min-width:0;overflow:hidden">
+        <div class="page-wrap" style="padding:40px 16px">
+          <div class="sec-header"><div class="sec-title">TODAS AS <span>NOTÍCIAS</span></div><div class="sec-line"></div></div>
+          <div class="search-row">
+            <input type="text" class="search-input" placeholder="🔍 Buscar artigos..." id="news-search" oninput="filterNews()">
+            <select class="form-select" id="news-sort" onchange="filterNews()">
+              <option value="novo">Mais Recentes</option>
+              <option value="destaque">Destaques</option>
+              <option value="titulo">A — Z</option>
+            </select>
+          </div>
+          <div class="type-pills" id="news-type-pills">
+            <button class="cat-pill active" onclick="setTypeFilter('all',this)">Todos</button>
+            <button class="cat-pill" onclick="setTypeFilter('noticia',this)">📰 Notícias</button>
+            <button class="cat-pill" onclick="setTypeFilter('review',this)">⭐ Reviews</button>
+            <button class="cat-pill" onclick="setTypeFilter('analise',this)">📊 Análises</button>
+            <button class="cat-pill" onclick="setTypeFilter('preview',this)">👁️ Previews</button>
+            <button class="cat-pill" onclick="setTypeFilter('rumor',this)">🔮 Rumores</button>
+            <button class="cat-pill" onclick="setTypeFilter('guia',this)">📖 Guias</button>
+            <button class="cat-pill" onclick="setTypeFilter('especial',this)">✨ Especiais</button>
+          </div>
+          <div id="news-category-pills" class="cat-pill-row" style="margin-bottom:20px;gap:6px;flex-wrap:wrap"></div>
+          <div class="news-list" id="news-list"></div>
+          <div id="news-empty" class="empty" style="display:none"><div class="empty-icon">📰</div><p>Nenhuma notícia encontrada</p></div>
+          <div class="pagination" id="news-pagination"></div>
+        </div>
+      </div>
+      <div class="ad-col-side">
+        <div class="ad-label-inline" style="margin-bottom:8px">Publicidade</div>
+        <div class="ad-side-slot" id="ad-side-news-r-top"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWS PAGE -->
+  <div class="view" id="reviews-page-view">
+    <div class="content-with-ads">
+      <div class="ad-col-side">
+        <div class="ad-label-inline" style="margin-bottom:8px">Publicidade</div>
+        <div class="ad-side-slot" id="ad-side-rev-l-top"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div></div>
+      </div>
+      <div style="min-width:0;overflow:hidden">
+        <div class="page-wrap" style="padding:40px 16px">
+          <div class="sec-header"><div class="sec-title">TODOS OS <span>REVIEWS</span></div><div class="sec-line"></div></div>
+          <div class="articles-grid" id="reviews-grid"></div>
+          <div id="reviews-empty" class="empty" style="display:none"><div class="empty-icon">⭐</div><p>Nenhum review publicado</p></div>
+        </div>
+      </div>
+      <div class="ad-col-side">
+        <div class="ad-label-inline" style="margin-bottom:8px">Publicidade</div>
+        <div class="ad-side-slot" id="ad-side-rev-r-top"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARTICLE READER VIEW -->
+  <div id="reader-view">
+    <div class="content-with-ads">
+      <div class="ad-col-side">
+        <div class="ad-label-inline" style="margin-bottom:8px">Publicidade</div>
+        <div class="ad-side-slot" id="ad-side-reader-l-top"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div></div>
+      </div>
+      <div style="min-width:0;overflow:hidden">
+        <div class="reader-wrap">
+          <button class="reader-back" onclick="closeReader()">← Voltar</button>
+          <div id="reader-content"></div>
+        </div>
+      </div>
+      <div class="ad-col-side">
+        <div class="ad-label-inline" style="margin-bottom:8px">Publicidade</div>
+        <div class="ad-side-slot" id="ad-side-reader-r-top"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN VIEW -->
+  <div id="admin-view">
+    <div class="admin-sidebar">
+      <div class="admin-logo">
+        <div class="logo" style="font-size:16px">NX<span style="color:var(--accent)">NEWS</span></div>
+        <p style="font-family:var(--font-display);font-size:10px;color:var(--accent);letter-spacing:2px;margin-top:4px">PAINEL ADMIN</p>
+      </div>
+      <div class="sidebar-nav">
+        <button class="side-btn active" onclick="showAdminPanel('dashboard',this)">📊 Dashboard</button>
+        <button class="side-btn" onclick="showAdminPanel('articles',this)">📰 Artigos</button>
+        <button class="side-btn" onclick="showAdminPanel('add',this)">✏️ Novo Artigo</button>
+        <button class="side-btn" onclick="showAdminPanel('categories',this)">🏷️ Categorias</button>
+        <button class="side-btn" onclick="showAdminPanel('comments',this)">💬 Comentários</button>
+        <button class="side-btn" onclick="showAdminPanel('ads',this)">📢 Publicidade</button>
+        <button class="side-btn" onclick="showAdminPanel('settings',this)">⚙️ Configurações</button>
+      </div>
+    </div>
+    <div class="admin-content">
+
+      <div class="admin-panel active" id="panel-dashboard">
+        <div class="admin-toprow"><h2 class="admin-title">📊 Dashboard</h2></div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-card-n" id="d-arts">0</div><div class="stat-card-l">Artigos</div></div>
+          <div class="stat-card c2"><div class="stat-card-n" id="d-dest">0</div><div class="stat-card-l">Destaques</div></div>
+          <div class="stat-card c3"><div class="stat-card-n" id="d-reviews">0</div><div class="stat-card-l">Reviews</div></div>
+          <div class="stat-card c4"><div class="stat-card-n" id="d-comments">0</div><div class="stat-card-l">Comentários</div></div>
+        </div>
+        <div class="sec-header" style="margin-bottom:14px"><div class="sec-title" style="font-size:12px">ARTIGOS <span>RECENTES</span></div><div class="sec-line"></div></div>
+        <div class="table-wrap">
+          <table class="data-table"><thead><tr><th></th><th>Título</th><th>Tipo</th><th>Categoria</th><th>Data</th></tr></thead><tbody id="dash-table"></tbody></table>
+        </div>
+        <div class="sec-header" style="margin-bottom:14px;margin-top:20px"><div class="sec-title" style="font-size:12px">DISTRIBUIÇÃO POR <span>TIPO</span></div><div class="sec-line"></div></div>
+        <div id="type-chart" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+      </div>
+
+      <div class="admin-panel" id="panel-articles">
+        <div class="admin-toprow"><h2 class="admin-title">📰 Artigos</h2><button class="btn btn-primary btn-sm" onclick="newArticle()">+ Novo Artigo</button></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th></th><th>Título</th><th>Tipo</th><th>Cat.</th><th>Dest.</th><th>Data</th><th>Ações</th></tr></thead><tbody id="articles-table"></tbody></table></div>
+        <div id="articles-empty" class="empty" style="display:none"><div class="empty-icon">📰</div><p>Nenhum artigo publicado</p></div>
+      </div>
+
+      <div class="admin-panel" id="panel-add">
+        <div class="admin-toprow"><h2 class="admin-title" id="add-title">✏️ Novo Artigo</h2></div>
+        <input type="hidden" id="edit-id">
+        <div class="form-wrap">
+          <div class="form-title">Informações do Artigo</div>
+          <div class="form-grid">
+            <div class="form-group full"><label class="form-label">Título *</label><input type="text" class="form-input" id="f-title" placeholder="Título impactante do artigo..."></div>
+            <div class="form-group"><label class="form-label">Tipo *</label><select class="f-select" id="f-type"><option value="">Selecione...</option><option value="noticia">📰 Notícia</option><option value="review">⭐ Review</option><option value="analise">📊 Análise</option><option value="preview">👁️ Preview</option><option value="rumor">🔮 Rumor</option><option value="guia">📖 Guia</option><option value="especial">✨ Especial</option></select></div>
+            <div class="form-group"><label class="form-label">Categoria *</label><select class="f-select" id="f-cat"><option value="">Selecione...</option></select></div>
+            <div class="form-group"><label class="form-label">Autor</label><input type="text" class="form-input" id="f-author" placeholder="Nome do redator"></div>
+            <div class="form-group"><label class="form-label">Emoji / Capa</label><input type="text" class="form-input" id="f-emoji" placeholder="📰" maxlength="4" style="font-size:20px">
+              <div class="emoji-grid">
+                <button class="ep-btn" onclick="setEmoji('📰')">📰</button><button class="ep-btn" onclick="setEmoji('🎮')">🎮</button><button class="ep-btn" onclick="setEmoji('⚔️')">⚔️</button><button class="ep-btn" onclick="setEmoji('🚀')">🚀</button><button class="ep-btn" onclick="setEmoji('🔥')">🔥</button><button class="ep-btn" onclick="setEmoji('⭐')">⭐</button><button class="ep-btn" onclick="setEmoji('🏆')">🏆</button><button class="ep-btn" onclick="setEmoji('💣')">💣</button><button class="ep-btn" onclick="setEmoji('🕹️')">🕹️</button><button class="ep-btn" onclick="setEmoji('🐉')">🐉</button><button class="ep-btn" onclick="setEmoji('🤖')">🤖</button><button class="ep-btn" onclick="setEmoji('💀')">💀</button><button class="ep-btn" onclick="setEmoji('🌍')">🌍</button><button class="ep-btn" onclick="setEmoji('🎯')">🎯</button><button class="ep-btn" onclick="setEmoji('⚡')">⚡</button><button class="ep-btn" onclick="setEmoji('🔮')">🔮</button>
+              </div>
+            </div>
+            <div class="form-group"><label class="form-label">Cor de Fundo (sem foto)</label><input type="color" class="form-input" id="f-color" value="#0f0f30" style="height:42px;padding:4px;cursor:pointer">
+              <div style="display:flex;align-items:center;gap:8px;margin-top:6px"><label class="form-label" style="margin:0;white-space:nowrap">Em Destaque</label><input type="checkbox" id="f-featured" style="width:15px;height:15px;accent-color:var(--accent)"><label class="form-label" style="margin:0 0 0 10px;white-space:nowrap">Hot 🔥</label><input type="checkbox" id="f-hot" style="width:15px;height:15px;accent-color:var(--accent2)"></div>
+            </div>
+            <div class="form-group full"><label class="form-label">Foto de Capa — 1280 × 720 px (16:9)</label>
+              <div id="cover-drop-zone" style="border:2px dashed var(--border2);border-radius:8px;padding:20px;text-align:center;cursor:pointer;transition:border .2s;position:relative;background:var(--bg3)" onclick="document.getElementById('f-cover').click()" ondragover="event.preventDefault();this.style.borderColor='var(--accent)'" ondragleave="this.style.borderColor='var(--border2)'" ondrop="handleCoverDrop(event)">
+                <div id="cover-preview-wrap" style="display:none;margin-bottom:12px"><img id="cover-preview-img" src="" alt="Preview" style="max-width:100%;max-height:160px;border-radius:6px;object-fit:cover;display:block;margin:0 auto"><div id="cover-preview-info" style="font-size:11px;color:var(--text3);font-family:var(--font-mono);margin-top:6px"></div></div>
+                <div id="cover-drop-hint"><div style="font-size:28px;margin-bottom:8px">🖼️</div><div style="font-size:13px;color:var(--text2)">Clique ou arraste uma imagem aqui</div><div style="font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--font-mono)">Redimensionada para 1280×720 px automaticamente</div></div>
+                <input type="file" id="f-cover" accept="image/*" style="display:none" onchange="handleCoverFile(this.files[0])">
+              </div>
+              <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('f-cover').click()">📁 Escolher arquivo</button><button type="button" class="btn btn-sm" style="background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.3)" onclick="clearCover()">✕ Remover foto</button></div>
+              <input type="hidden" id="f-cover-data">
+            </div>
+            <div class="form-group full"><label class="form-label">Subtítulo / Resumo *</label><input type="text" class="form-input" id="f-excerpt" placeholder="Breve descrição que aparece nos cards e listagens..."></div>
+            <div class="form-group full"><label class="form-label">Conteúdo Completo *</label><textarea class="form-textarea" id="f-body" style="min-height:180px" placeholder="Texto completo do artigo. === Subtítulo === | > Citação | [score:9.0]"></textarea><div style="font-size:11px;color:var(--text3);margin-top:4px">Formatação: === Subtítulo === | &gt; Citação | [score:9.0] para nota</div></div>
+            <div class="form-group"><label class="form-label">Tags (vírgula)</label><input type="text" class="form-input" id="f-tags" placeholder="PS5, exclusivo, ação"></div>
+            <div class="form-group"><label class="form-label">Jogo Relacionado</label><input type="text" class="form-input" id="f-game" placeholder="Ex: Elden Ring"></div>
+            <div class="form-footer"><button class="btn btn-outline btn-sm" onclick="resetArticleForm()">Cancelar</button><button class="btn btn-primary btn-sm" onclick="saveArticle()">💾 Publicar Artigo</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-panel" id="panel-categories">
+        <div class="admin-toprow"><h2 class="admin-title">🏷️ Categorias</h2></div>
+        <div class="form-wrap" style="margin-bottom:18px"><div class="form-title">Nova Categoria</div>
+          <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+            <div class="form-group" style="flex:1;min-width:120px"><label class="form-label">Nome</label><input type="text" class="form-input" id="cat-name" placeholder="Ex: RPG"></div>
+            <div class="form-group" style="flex:1;min-width:80px"><label class="form-label">Emoji</label><input type="text" class="form-input" id="cat-emoji" placeholder="🎮" maxlength="4" style="font-size:18px"></div>
+            <button class="btn btn-primary btn-sm" onclick="addCategory()" style="margin-bottom:0;padding:9px 20px">Adicionar</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Emoji</th><th>Nome</th><th>Artigos</th><th>Ações</th></tr></thead><tbody id="cats-table"></tbody></table></div>
+      </div>
+
+      <div class="admin-panel" id="panel-comments">
+        <div class="admin-toprow"><h2 class="admin-title">💬 Comentários</h2></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Artigo</th><th>Autor</th><th>Comentário</th><th>Data</th><th>Ações</th></tr></thead><tbody id="comments-table"></tbody></table></div>
+        <div id="comments-empty" class="empty" style="display:none"><div class="empty-icon">💬</div><p>Nenhum comentário ainda</p></div>
+      </div>
+
+      <div class="admin-panel" id="panel-ads">
+        <div class="admin-toprow"><h2 class="admin-title">📢 Publicidade</h2></div>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6">Configure os slots. Cole o código do anunciante (Google Ads, AdSense, HTML, iframe). Deixe em branco para o placeholder padrão.</p>
+        <div class="form-wrap"><div class="form-title" style="display:flex;align-items:center;justify-content:space-between"><span>📌 Coluna Esquerda <span style="font-size:11px;color:var(--text3);font-family:var(--font-mono);font-weight:400">160px · inline, todas as telas</span></span><label class="toggle-switch"><input type="checkbox" id="ad-left-on" onchange="saveAds()"><span class="toggle-slider"></span></label></div>
+          <div class="form-group full"><label class="form-label">Código HTML / Embed</label><textarea class="form-textarea" id="ad-left-code" placeholder="<!-- Cole aqui o código do anúncio -->" style="font-family:var(--font-mono);font-size:12px" oninput="previewAd('left')"></textarea></div>
+          <div class="ad-preview-box" id="ad-preview-left">Pré-visualização aparecerá aqui</div>
+        </div>
+        <div class="form-wrap"><div class="form-title" style="display:flex;align-items:center;justify-content:space-between"><span>📌 Coluna Direita <span style="font-size:11px;color:var(--text3);font-family:var(--font-mono);font-weight:400">160px · inline, todas as telas</span></span><label class="toggle-switch"><input type="checkbox" id="ad-right-on" onchange="saveAds()"><span class="toggle-slider"></span></label></div>
+          <div class="form-group full"><label class="form-label">Código HTML / Embed</label><textarea class="form-textarea" id="ad-right-code" placeholder="<!-- Cole aqui o código do anúncio -->" style="font-family:var(--font-mono);font-size:12px" oninput="previewAd('right')"></textarea></div>
+          <div class="ad-preview-box" id="ad-preview-right">Pré-visualização aparecerá aqui</div>
+        </div>
+        <div class="form-wrap"><div class="form-title" style="display:flex;align-items:center;justify-content:space-between"><span>📌 Leaderboard Hero <span style="font-size:11px;color:var(--text3);font-family:var(--font-mono);font-weight:400">728×90 · topo do hero</span></span><label class="toggle-switch"><input type="checkbox" id="ad-leader-on" onchange="saveAds()"><span class="toggle-slider"></span></label></div>
+          <div class="form-group full"><label class="form-label">Código HTML / Embed</label><textarea class="form-textarea" id="ad-leader-code" placeholder="<!-- Cole aqui o código do anúncio -->" style="font-family:var(--font-mono);font-size:12px" oninput="previewAd('leader')"></textarea></div>
+          <div class="ad-preview-box" id="ad-preview-leader">Pré-visualização aparecerá aqui</div>
+        </div>
+        <div class="form-wrap"><div class="form-title" style="display:flex;align-items:center;justify-content:space-between"><span>📌 Sidebar Rectangle <span style="font-size:11px;color:var(--text3);font-family:var(--font-mono);font-weight:400">300×250 · hero lateral</span></span><label class="toggle-switch"><input type="checkbox" id="ad-sidebar-on" onchange="saveAds()"><span class="toggle-slider"></span></label></div>
+          <div class="form-group full"><label class="form-label">Código HTML / Embed</label><textarea class="form-textarea" id="ad-sidebar-code" placeholder="<!-- Cole aqui o código do anúncio -->" style="font-family:var(--font-mono);font-size:12px" oninput="previewAd('sidebar')"></textarea></div>
+          <div class="ad-preview-box" id="ad-preview-sidebar">Pré-visualização aparecerá aqui</div>
+        </div>
+        <div class="form-wrap"><div class="form-title" style="display:flex;align-items:center;justify-content:space-between"><span>📌 Banner Inferior <span style="font-size:11px;color:var(--text3);font-family:var(--font-mono);font-weight:400">900×60 · abaixo do hero</span></span><label class="toggle-switch"><input type="checkbox" id="ad-bottom-on" onchange="saveAds()"><span class="toggle-slider"></span></label></div>
+          <div class="form-group full"><label class="form-label">Código HTML / Embed</label><textarea class="form-textarea" id="ad-bottom-code" placeholder="<!-- Cole aqui o código do anúncio -->" style="font-family:var(--font-mono);font-size:12px" oninput="previewAd('bottom')"></textarea></div>
+          <div class="ad-preview-box" id="ad-preview-bottom">Pré-visualização aparecerá aqui</div>
+        </div>
+        <div class="form-wrap"><div class="form-title" style="display:flex;align-items:center;justify-content:space-between"><span>📌 Anúncio Nativo (Lista) <span style="font-size:11px;color:var(--text3);font-family:var(--font-mono);font-weight:400">a cada 5 notícias</span></span><label class="toggle-switch"><input type="checkbox" id="ad-native-on" onchange="saveAds()"><span class="toggle-slider"></span></label></div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Título</label><input type="text" class="form-input" id="ad-native-title" placeholder="Ex: Headset Gamer XYZ" oninput="saveAds()"></div>
+            <div class="form-group"><label class="form-label">URL de Destino</label><input type="text" class="form-input" id="ad-native-url" placeholder="https://..." oninput="saveAds()"></div>
+            <div class="form-group full"><label class="form-label">Descrição curta</label><input type="text" class="form-input" id="ad-native-desc" placeholder="Breve texto do anúncio..." oninput="saveAds()"></div>
+            <div class="form-group"><label class="form-label">Emoji / Ícone</label><input type="text" class="form-input" id="ad-native-emoji" placeholder="🎮" maxlength="4" style="font-size:18px" oninput="saveAds()"></div>
+            <div class="form-group"><label class="form-label">Rótulo</label><input type="text" class="form-input" id="ad-native-label" placeholder="Patrocinado" oninput="saveAds()"></div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:4px"><button class="btn btn-primary" onclick="saveAds();toast('Publicidade salva!','success')">💾 Salvar Publicidade</button></div>
+      </div>
+
+      <div class="admin-panel" id="panel-settings">
+        <div class="admin-toprow"><h2 class="admin-title">⚙️ Configurações</h2></div>
+        <div class="form-wrap"><div class="form-title">Site</div>
+          <div class="form-grid">
+            <div class="form-group full"><label class="form-label">Nome do Portal</label><input type="text" class="form-input" id="s-name" placeholder="NXNews"></div>
+            <div class="form-group full"><label class="form-label">Slogan</label><input type="text" class="form-input" id="s-slogan" placeholder="O portal definitivo de notícias de games"></div>
+            <div class="form-group full" style="border-top:1px solid var(--border);padding-top:16px;margin-top:4px">
+              <div class="form-title" style="font-size:13px;margin-bottom:14px">🔐 Credenciais do Admin</div>
+              <div class="form-grid" style="grid-template-columns:1fr 1fr">
+                <div class="form-group"><label class="form-label">Usuário</label><input type="text" class="form-input" id="s-admin-user" placeholder="admin" autocomplete="off"></div>
+                <div class="form-group"><label class="form-label">Nova Senha</label><input type="password" class="form-input" id="s-admin-pass" placeholder="••••••••" autocomplete="new-password"></div>
+              </div>
+            </div>
+            <div class="form-footer"><button class="btn btn-primary btn-sm" onclick="saveSettings()">Salvar Configurações</button></div>
+          </div>
+        </div>
+        <div class="form-wrap"><div class="form-title" style="color:var(--danger)">Zona de Perigo</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn btn-danger btn-sm" onclick="clearAll()">🗑️ Limpar Todos os Dados</button>
+            <button class="btn btn-outline btn-sm" onclick="seedData()">🌱 Carregar Dados de Exemplo</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- ─── FOOTER ─── -->
+<footer id="site-footer">
+  <div class="footer-mid">
+    <span class="ad-label-inline">Publicidade</span>
+    <div class="ad-slot" id="ad-slot-footer" style="flex:1;max-width:728px;height:50px">
+      <div class="ad-slot-placeholder" style="flex-direction:row;gap:8px"><div class="ad-slot-icon" style="font-size:14px">📢</div><div class="ad-slot-label">728 × 90 — Banner Rodapé</div></div>
+    </div>
+  </div>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><span style="color:var(--accent)">NX</span><span style="color:var(--text)">NEWS</span></div>
+      <p class="footer-tagline">O portal definitivo de notícias, reviews e análises do mundo dos games.</p>
+      <div class="footer-socials">
+        <a class="footer-social-btn" title="Twitter/X">𝕏</a>
+        <a class="footer-social-btn" title="Instagram">📸</a>
+        <a class="footer-social-btn" title="YouTube">▶</a>
+        <a class="footer-social-btn" title="Discord">💬</a>
+        <a class="footer-social-btn" title="RSS">📡</a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <div class="footer-col-title">Conteúdo</div>
+        <span class="footer-link" onclick="showView('news')">Todas as Notícias</span>
+        <span class="footer-link" onclick="showView('reviews-page')">Reviews</span>
+        <span class="footer-link" onclick="setTypeFilter('analise',document.querySelector('.type-pills .cat-pill'));showView('news')">Análises</span>
+        <span class="footer-link" onclick="setTypeFilter('preview',document.querySelector('.type-pills .cat-pill'));showView('news')">Previews</span>
+        <span class="footer-link" onclick="setTypeFilter('guia',document.querySelector('.type-pills .cat-pill'));showView('news')">Guias</span>
+        <span class="footer-link" onclick="setTypeFilter('rumor',document.querySelector('.type-pills .cat-pill'));showView('news')">Rumores</span>
+      </div>
+      <div>
+        <div class="footer-col-title">Plataformas</div>
+        <div id="footer-cats"></div>
+      </div>
+      <div>
+        <div class="footer-col-title">Portal</div>
+        <span class="footer-link" onclick="showView('home')">Início</span>
+        <span class="footer-link" onclick="toggleAdmin()">Painel Admin</span>
+        <span class="footer-link">Fale Conosco</span>
+        <span class="footer-link">Anuncie Aqui</span>
+        <span class="footer-link">Política de Privacidade</span>
+        <div style="margin-top:16px">
+          <div class="footer-col-title">Tema</div>
+          <div class="footer-theme-row">
+            <button class="theme-btn" data-t="dark"  onclick="setTheme('dark',this)"  title="Escuro" style="width:20px;height:20px"></button>
+            <button class="theme-btn" data-t="light" onclick="setTheme('light',this)" title="Claro"  style="width:20px;height:20px"></button>
+            <button class="theme-btn" data-t="steam" onclick="setTheme('steam',this)" title="Steam" style="width:20px;height:20px"></button>
+            <button class="theme-btn" data-t="xbox" onclick="setTheme('xbox',this)" title="Xbox" style="width:20px;height:20px"></button>
+            <button class="theme-btn" data-t="playstation" onclick="setTheme('playstation',this)" title="PlayStation" style="width:20px;height:20px"></button>
+            <button class="theme-btn" data-t="switch" onclick="setTheme('switch',this)" title="Nintendo Switch" style="width:20px;height:20px"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy" id="footer-copy">© 2026 NXNews · Todos os direitos reservados</span>
+    <div class="footer-legal">
+      <a>Termos de Uso</a>
+      <a>Privacidade</a>
+      <a>Cookies</a>
+      <a>Mapa do Site</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── ADMIN LOGIN ─── -->
+<div id="admin-login-overlay">
+  <div class="login-box">
+    <button class="login-close" onclick="closeAdminLogin()">✕</button>
+    <div class="login-logo"><span style="color:var(--accent)">NX</span><span style="color:var(--text)">NEWS</span></div>
+    <div class="login-subtitle">// PAINEL ADMINISTRATIVO</div>
+    <div class="login-field">
+      <label class="login-label">Usuário</label>
+      <input class="login-input" type="text" id="login-user" placeholder="admin" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('login-pass').focus()">
+    </div>
+    <div class="login-field">
+      <label class="login-label">Senha</label>
+      <input class="login-input" type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="login-btn" onclick="doLogin()">ENTRAR NO PAINEL →</button>
+    <div class="login-error" id="login-error"></div>
+    <div class="login-hint">Credenciais padrão: <strong>admin</strong> / <strong>admin123</strong><br>Altere na aba Configurações após entrar.</div>
+  </div>
+</div>
+
+<!-- ARTICLE MODAL -->
+<div id="modal-overlay" onclick="closeMod(event)">
+  <div id="modal">
+    <div class="modal-hdr"><h2 id="modal-title">Artigo</h2><button class="close-btn" onclick="closeMod()">✕</button></div>
+    <div class="modal-bdy" id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div class="theme-tooltip" id="theme-tooltip"></div>
+
+<script>
+// ══════════════════════════════════════
+//  DATABASE  (localStorage)
+// ══════════════════════════════════════
+const DB={
+  get(k){try{return JSON.parse(localStorage.getItem('nx_'+k))||null}catch{return null}},
+  set(k,v){localStorage.setItem('nx_'+k,JSON.stringify(v))},
+  del(k){localStorage.removeItem('nx_'+k)}
+};
+const getArts=()=>DB.get('articles')||[];
+const setArts=v=>DB.set('articles',v);
+const getCats=()=>DB.get('cats')||[];
+const setCats=v=>DB.set('cats',v);
+const getComs=()=>DB.get('comments')||[];
+const setComs=v=>DB.set('comments',v);
+const getSettings=()=>DB.get('settings')||{name:'NXNews',slogan:'O portal definitivo de notícias de games',adminUser:'admin',adminPass:'admin123'};
+const setSettings=v=>DB.set('settings',v);
+const uid=()=>Math.random().toString(36).slice(2)+'_'+Date.now();
+
+// ══════════════════════════════════════
+//  SEED DATA
+// ══════════════════════════════════════
+function seedData(){
+  if(DB.get('articles')&&confirm('Substituir dados atuais?')===false)return;
+  const cats=[
+    {id:'pc',name:'PC',emoji:'🖥️'},
+    {id:'playstation',name:'PlayStation',emoji:'🎮'},
+    {id:'xbox',name:'Xbox',emoji:'🕹️'},
+    {id:'nintendo',name:'Nintendo',emoji:'🍄'},
+    {id:'mobile',name:'Mobile',emoji:'📱'},
+    {id:'industria',name:'Indústria',emoji:'🏢'},
+    {id:'esports',name:'eSports',emoji:'🏆'},
+    {id:'retro',name:'Retrô',emoji:'👾'},
+  ];
+  setCats(cats);
+  const now=Date.now();
+  const articles=[
+    {id:uid(),title:'GTA VI: Rockstar confirma janela de lançamento para outono de 2026',type:'noticia',cat:'pc',emoji:'🔥',color:'#1a0a0f',author:'Rafael Torres',excerpt:'A Rockstar Games finalmente confirmou que GTA VI chegará em setembro de 2026 para PS5 e Xbox Series X|S, com versão PC prevista para 2027.',body:'=== Confirmação Oficial ===\nA Rockstar Games surpreendeu a comunidade ao divulgar hoje, através de seu site oficial, a janela de lançamento de GTA VI. O aguardado título chegará nas lojas em setembro de 2026.\n\n=== Plataformas ===\nA versão de console estará disponível para PlayStation 5 e Xbox Series X|S. A versão PC foi confirmada para início de 2027, mantendo o padrão histórico da empresa.\n\n> "GTA VI representa o maior e mais ambicioso projeto que já desenvolvemos", afirmou Sam Houser, cofundador da Rockstar.\n\n=== O Que Esperar ===\nO jogo se passará em Leonida, um estado fictício baseado na Flórida, e contará com a primeira protagonista feminina da série principal — Lucia — ao lado de Jason, um parceiro de crimes. O mapa promete ser maior que todos os jogos anteriores combinados.',featured:true,hot:true,tags:['GTA VI','Rockstar','2026'],game:'GTA VI',created:now-1800000},
+    {id:uid(),title:'Review: Hollow Knight: Silksong — Vale a espera de anos?',type:'review',cat:'pc',emoji:'🦋',color:'#0a0f1a',author:'Marina Luz',excerpt:'Depois de anos de espera, Silksong finalmente chega com conteúdo suficiente para justificar cada segundo de ansiedade dos fãs.',body:'=== A Espera Valeu ===\nApós anos de especulação e delays, Hollow Knight: Silksong chegou. E a boa notícia: a espera valeu cada segundo.\n\n=== Jogabilidade ===\nControlando Hornet, o combate evoluiu drasticamente. Ela é mais ágil que o Cavaleiro, com moveset diversificado e ferramentas únicas que exigem domínio real.\n\n=== Mundo e Narrativa ===\nSilksong constrói um universo paralelo igualmente denso. As novas regiões são visualmente deslumbrantes — Pharloom é um dos mundos mais bem desenhados da geração.\n\n> "Team Cherry criou algo raro: uma continuação que supera o original em quase tudo."\n\n=== Conclusão ===\nSilksong é uma obra-prima do metroidvania. Difícil, belo e recompensador.\n\n[score:9.5]',featured:true,hot:false,tags:['Hollow Knight','Silksong','Team Cherry','Metroidvania'],game:'Hollow Knight: Silksong',created:now-3600000*5,score:9.5},
+    {id:uid(),title:'Nintendo Direct: todos os jogos anunciados para Switch 2 em março',type:'noticia',cat:'nintendo',emoji:'🍄',color:'#0f1a08',author:'Giulia Neves',excerpt:'O Nintendo Direct de março trouxe surpresas para o Switch 2, incluindo novos Zelda, Pokémon e o retorno de uma franquia clássica.',body:'=== Nintendo Direct Março 2026 ===\nO Nintendo Direct apresentado ontem foi recheado de anúncios, consolidando o Switch 2 como plataforma dominante no mercado casual e familiar.\n\n=== Destaques ===\nO grande destaque foi o anúncio de The Legend of Zelda: Echoes of the Ancient, previsto para novembro de 2026. Além disso, Pokémon Legends: Unova foi confirmado para o Natal.\n\nUma das maiores surpresas foi o retorno de F-Zero, que não recebia um título principal desde 2003.\n\n> "O Switch 2 está apenas começando a mostrar seu potencial", disse Shigeru Miyamoto durante a apresentação.\n\n=== Outros Anúncios ===\nMario Kart: World Circuit, Metroid Prime 4: Beyond (data definitiva: julho 2026) e um remaster de Fire Emblem: Path of Radiance completaram a apresentação.',featured:false,hot:true,tags:['Nintendo','Switch 2','Zelda','Pokémon'],game:'',created:now-3600000*12},
+    {id:uid(),title:'Análise: Como a IA está mudando o desenvolvimento de jogos em 2026',type:'analise',cat:'industria',emoji:'🤖',color:'#0a1a18',author:'Pedro Vidal',excerpt:'Grandes estúdios já usam IA para gerar texturas, NPCs e diálogos. Mas isso é evolução ou ameaça para os devs?',body:'=== A Revolução Silenciosa ===\nEnquanto o debate público sobre IA foca em arte gerada por máquinas, dentro dos estúdios de games a tecnologia já opera em silêncio — e de forma cada vez mais central.\n\n=== Casos Concretos ===\nA EA utilizou IA generativa para criar mais de 10.000 variações de diálogos de NPCs em seu próximo RPG. A Ubisoft aplicou modelos de IA para geração procedural de terrenos em scale nunca visto antes.\n\n=== O Lado Humano ===\nNem tudo são flores. Sindicatos de roteiristas e artistas de games lançaram alertas sobre demissões silenciosas em departamentos de content — trabalhos que antes exigiam equipes agora são feitos por um único produtor com ferramentas de IA.\n\n> "A IA não vai substituir o criativo, mas vai substituir quem não sabe usar IA", diz Carla Mendes, diretora de arte na Riot Games Brasil.\n\n=== Conclusão ===\nO equilíbrio ainda está sendo encontrado. O que é certo: quem ignorar essa transformação ficará para trás.',featured:true,hot:false,tags:['IA','Desenvolvimento','Indústria','Tecnologia'],game:'',created:now-3600000*24},
+    {id:uid(),title:'Preview: Jogamos 3 horas de Avowed — o RPG da Obsidian impressiona',type:'preview',cat:'xbox',emoji:'🗡️',color:'#1a100a',author:'Lucas Andrade',excerpt:'Tivemos acesso antecipado ao novo RPG da Obsidian. Spoiler: o sistema de combate é o melhor que a Obsidian já fez.',body:'=== Primeiras Impressões ===\nPassamos três horas explorando os Mundos Vivos, o cenário de Avowed, e saímos impressionados com a profundidade do sistema de combate.\n\n=== Combate Fluido ===\nAo contrário de Pillars of Eternity, Avowed é um RPG em primeira pessoa com ação em tempo real. A combinação de espada, escudo, magia e armas de fogo cria possibilidades únicas de build.\n\n=== Narrativa Promissora ===\nA história parte de uma premissa instigante: você é um emissário do Império investigando uma praga misteriosa. Os diálogos carregam o DNA clássico da Obsidian — escolhas com consequências reais e personagens bem escritos.\n\n> "Avowed parece uma síntese de tudo que a Obsidian aprendeu em 30 anos de RPGs."\n\n=== Veredicto Parcial ===\nCom lançamento previsto para agosto de 2026, Avowed é um dos títulos mais aguardados do segundo semestre. Nossa cobertura completa sai na próxima semana.',featured:false,hot:false,tags:['Avowed','Obsidian','Xbox','RPG','Preview'],game:'Avowed',created:now-3600000*36},
+    {id:uid(),title:'Rumor: PlayStation 6 pode ser anunciado na E3 2027 com foco em ray tracing nativo',type:'rumor',cat:'playstation',emoji:'🔮',color:'#1a0a1a',author:'Ana Costa',excerpt:'Fontes internas da Sony sugerem que o PS6 já está em desenvolvimento avançado, com chip customizado para ray tracing em tempo real.',body:'=== Atenção: Rumor ===\nAs informações a seguir são baseadas em fontes anônimas e devem ser tratadas como especulação até confirmação oficial da Sony.\n\n=== O Que Circula ===\nUm leaker conhecido, que acertou detalhes do DualSense antes do anúncio, afirma que o PlayStation 6 usa um chip AMD customizado com unidades de ray tracing dedicadas — permitindo iluminação global em tempo real sem quedas de performance.\n\n=== Anúncio na E3? ===\nA fonte indica que a Sony planeja revelar o hardware na E3 2027, com lançamento previsto para Holiday 2028. O console suportaria nativamente resolução 8K para TVs compatíveis.\n\n> A Sony não comentou o rumor até o fechamento desta matéria.\n\n=== Análise ===\nA timeline faz sentido historicamente — a Sony costuma anunciar seus consoles com 18 meses de antecedência. Mas até lá, tudo é especulação.',featured:false,hot:true,tags:['PS6','Sony','Rumor','PlayStation'],game:'',created:now-3600000*48},
+    {id:uid(),title:'Guia completo: como platinar Elden Ring sem enlouquecer',type:'guia',cat:'playstation',emoji:'🏆',color:'#1a1200',author:'Felipe Ramos',excerpt:'Todas as conquistas, itens missáveis, bosses opcionais e dicas de farming para conseguir o platina em Elden Ring.',body:'=== O Platina Mais Temido ===\nElden Ring tem um dos troféus de platina mais desafiadores da geração. Mas com planejamento, é totalmente possível — mesmo para jogadores casuais.\n\n=== Itens Missáveis ===\nA maior armadilha são os finais múltiplos. Para platinar em uma única run, avance nos arcos de Ranni, Fia, Dung Eater e Goldmask antes do NG+. Salve o jogo antes de cada escolha crítica.\n\n=== Bosses Opcionais ===\nTodos os bosses opcionais são necessários para o troféu "Domador de Semideuses". Os mais escondidos são Mohg (Palácio do Sangue) e Malenia (caverna de Haligtree).\n\n=== Farming de Runes ===\nO melhor ponto de farming é o Bird Farm em Mohgwyn Palace. Com o talismã Doença Ouro-escarlate equipado, dá para acumular 100k runes por minuto.\n\n> Dica: use a feature de backup de saves na nuvem antes de ações irreversíveis.\n\n=== Estimativa de Tempo ===\nPlan: 80-120 horas para completude total. Duas playthroughs são recomendadas.',featured:false,hot:false,tags:['Elden Ring','Platina','Guia','Trophy','FromSoftware'],game:'Elden Ring',created:now-3600000*72},
+    {id:uid(),title:'Especial: Os 10 jogos mais impactantes da última década (2016-2026)',type:'especial',cat:'industria',emoji:'✨',color:'#0a0a1a',author:'Equipe NXNews',excerpt:'Uma década de evolução, inovação e algumas das maiores histórias que os games já contaram. Nossa seleção definitiva.',body:'=== Uma Década Extraordinária ===\nDe 2016 a 2026, os games deixaram de ser entretenimento de nicho para se tornar a maior indústria cultural do planeta. Revisitamos os títulos que definiram essa era.\n\n=== 1. The Last of Us Part II (2020) ===\nNasceu controverso e se tornou uma obra de referência sobre empatia e consequências morais. Redefiniu narrativa em games.\n\n=== 2. Elden Ring (2022) ===\nA colaboração entre Hidetaka Miyazaki e George R.R. Martin produziu o open world mais denso e recompensador já criado.\n\n=== 3. Breath of the Wild (2017) ===\nReinventou o conceito de mundo aberto e liberdade de exploração. Todos os open worlds posteriores seguem seu legado.\n\n=== 4. Hades (2020) ===\nProuv que roguelikes podem ter narrativas ricas e personagens profundamente humanos.\n\n=== 5. God of War (2018) ===\nA reinvenção de Kratos como pai é um dos arcos de personagem mais bem executados da história dos games.\n\n> "Os jogos deixaram de imitar o cinema e passaram a criar sua própria linguagem narrativa." — crítico de games Richard Cobbett.\n\n=== E os outros 5? ===\nCyberpunk 2077 (versão 2.0), Baldur\'s Gate 3, Hollow Knight, Dark Souls III e Red Dead Redemption 2 completam nossa lista. Leia o especial completo no site.',featured:true,hot:false,tags:['Especial','Top 10','Decade','Melhores Jogos'],game:'',created:now-3600000*96},
+  ];
+  setArts(articles);
+  const comments=[
+    {id:uid(),articleId:articles[0].id,author:'GamerBR',text:'Finalmente uma data! Setembro de 2026 parece longe mas vem aí!',date:new Date().toLocaleDateString('pt-BR')},
+    {id:uid(),articleId:articles[1].id,author:'Silkfan2077',text:'A nota é merecida. Joguei a noite toda e não consegui parar.',date:new Date().toLocaleDateString('pt-BR')},
+    {id:uid(),articleId:articles[3].id,author:'DevIndie',text:'Excelente análise. A IA está transformando tudo, mas é importante discutir os dois lados.',date:new Date().toLocaleDateString('pt-BR')},
+  ];
+  setComs(comments);
+  toast('Dados de exemplo carregados!','success');
+  setTimeout(()=>location.reload(),700);
+}
+
+// ══════════════════════════════════════
+//  VIEWS
+// ══════════════════════════════════════
+let currentView='home';
+let prevView='home';
+function showView(v){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.getElementById('reader-view').style.display='none';
+  document.getElementById('admin-view').classList.remove('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(v==='admin'){
+    if(!checkAdminAuth()){openAdminLogin();return;}
+    document.getElementById('admin-view').classList.add('active');
+    refreshAdmin();
+  } else if(v==='reader'){
+    document.getElementById('reader-view').style.display='block';
+    document.getElementById('reader-view').style.animation='fadeUp .28s ease';
+  } else {
+    const el=document.getElementById(v+'-view');
+    if(el){el.classList.add('active');}
+    const nb=document.getElementById('nav-'+v);
+    if(nb)nb.classList.add('active');
+    if(v==='home')renderHome();
+    if(v==='news'){renderNewsList();buildNewsCatPills();}
+    if(v==='reviews-page')renderReviewsPage();
+  }
+  prevView=currentView;
+  currentView=v;
+  window.scrollTo(0,0);
+}
+function toggleAdmin(){
+  if(document.getElementById('admin-view').classList.contains('active')){
+    showView(prevView==='admin'?'home':prevView);
+  }else{
+    if(checkAdminAuth()){showView('admin');}
+    else{openAdminLogin();}
+  }
+}
+
+
+// ══════════════════════════════════════
+//  ADMIN LOGIN
+// ══════════════════════════════════════
+let adminAuthenticated=false;
+
+function openAdminLogin(){
+  document.getElementById('admin-login-overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('login-user').focus(),80);
+}
+function closeAdminLogin(){
+  document.getElementById('admin-login-overlay').classList.remove('open');
+  document.getElementById('login-error').textContent='';
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+}
+function doLogin(){
+  const user=document.getElementById('login-user').value.trim();
+  const pass=document.getElementById('login-pass').value;
+  const s=getSettings();
+  const correctUser=s.adminUser||'admin';
+  const correctPass=s.adminPass||'admin123';
+  if(user===correctUser && pass===correctPass){
+    adminAuthenticated=true;
+    sessionStorage.setItem('nx_auth','1');
+    closeAdminLogin();
+    showView('admin');
+  } else {
+    document.getElementById('login-error').textContent='Usuário ou senha incorretos.';
+    document.getElementById('login-pass').value='';
+    document.getElementById('login-pass').focus();
+  }
+}
+function checkAdminAuth(){
+  return adminAuthenticated || sessionStorage.getItem('nx_auth')==='1';
+}
+
+// ══════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════
+function toast(msg,type=''){
+  const t=document.getElementById('toast');
+  const d=document.createElement('div');
+  d.className='toast-msg '+type;
+  d.textContent=(type==='success'?'✓ ':type==='error'?'✕ ':'')+msg;
+  t.appendChild(d);
+  setTimeout(()=>d.remove(),3000);
+}
+
+// ══════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════
+const TYPE_LABELS={noticia:'📰 Notícia',review:'⭐ Review',analise:'📊 Análise',preview:'👁️ Preview',rumor:'🔮 Rumor',guia:'📖 Guia',especial:'✨ Especial'};
+function tagHTML(type){return`<span class="article-tag tag-${type}">${TYPE_LABELS[type]||type}</span>`;}
+function catLabel(catId){const c=getCats().find(x=>x.id===catId);return c?c.emoji+' '+c.name:catId;}
+function fmtDate(ts){if(!ts)return'';return new Date(ts).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});}
+function artThumbBg(a){
+  const palettes={noticia:'#1a0a08',review:'#0a0f1a',analise:'#0a1a0f',preview:'#0f0a1a',rumor:'#1a0a1a',guia:'#1a1200',especial:'#0a0a1a'};
+  return a.color||palettes[a.type]||'#0f0f30';
+}
+
+// ══════════════════════════════════════
+//  TICKER
+// ══════════════════════════════════════
+function buildTicker(){
+  const arts=getArts().slice(0,8);
+  if(!arts.length)return;
+  const inner=document.getElementById('ticker');
+  const items=arts.map(a=>`<span class="ticker-item" onclick="openArticle('${a.id}')">🔴 ${a.title}</span><span class="ticker-sep">|</span>`).join('');
+  inner.innerHTML=items+items; // duplicate for seamless loop
+}
+
+// ══════════════════════════════════════
+//  HERO MAGAZINE ENGINE
+// ══════════════════════════════════════
+let carIdx=0;
+let carArts=[];
+let carTimer=null;
+const CAR_INTERVAL=6500;
+
+function buildCarousel(){
+  const arts=getArts();
+  const featured=arts.filter(a=>a.featured);
+  const rest=arts.filter(a=>!a.featured);
+  carArts=[...featured,...rest].slice(0,8);
+  if(!carArts.length){
+    document.getElementById('hero-main-content').innerHTML=
+      `<div class="hero-main-title">Adicione artigos no painel admin</div>`;
+    return;
+  }
+  carIdx=0;
+  renderHeroStrip(arts);
+  renderHeroSidebar(arts);
+  updateHeroMain(false);
+  startCarouselTimer();
+  // Touch swipe on main card
+  const mc=document.getElementById('hero-main-card');
+  let sx=0;
+  mc.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  mc.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>40){carIdx=(carIdx+(dx<0?1:-1)+carArts.length)%carArts.length;updateHeroMain(true);resetCarouselTimer();}
+  },{passive:true});
+}
+
+function updateHeroMain(animate=true){
+  if(!carArts.length)return;
+  const a=carArts[carIdx];
+  // Image
+  const imgEl=document.getElementById('hero-main-img');
+  if(a.cover){
+    imgEl.innerHTML=`<img src="${a.cover}" alt="${a.title}" style="width:100%;height:100%;object-fit:cover;display:block${animate?';animation:fadeUp .4s ease':''}">`;
+  } else {
+    imgEl.style.background=artThumbBg(a);
+    imgEl.innerHTML=`<span style="font-size:90px${animate?';animation:fadeUp .35s ease':''}">${a.emoji||'📰'}</span>`;
+  }
+  // Content
+  const content=document.getElementById('hero-main-content');
+  content.innerHTML=`
+    <div class="hero-main-eyebrow">EM DESTAQUE</div>
+    <div class="hero-main-tag-row">${tagHTML(a.type)}<span style="font-size:10px;color:rgba(255,255,255,.45);font-family:var(--font-mono)">${catLabel(a.cat)}</span></div>
+    <div class="hero-main-title">${a.title}</div>
+    <div class="hero-main-excerpt">${a.excerpt}</div>
+    <div class="hero-main-meta">✍️ ${a.author||'Redação'} &nbsp;·&nbsp; ${fmtDate(a.created)}</div>
+    <button class="hero-main-btn" onclick="openArticle('${a.id}')">Ler artigo completo →</button>
+  `;
+  // Dots
+  const nav=document.getElementById('hero-carousel-nav');
+  nav.innerHTML=carArts.map((_,i)=>`<button class="hcdot${i===carIdx?' active':''}" onclick="goToSlide(${i})"></button>`).join('');
+  // Progress bar
+  const prog=document.getElementById('carousel-progress');
+  if(prog){prog.style.transition='none';prog.style.width='0%';setTimeout(()=>{prog.style.transition=`width ${CAR_INTERVAL}ms linear`;prog.style.width='100%';},30);}
+}
+
+function renderHeroStrip(arts){
+  // Pick 3 articles NOT in carArts (or tail of carArts)
+  const strip=arts.filter(a=>!carArts.slice(0,1).find(c=>c.id===a.id)).slice(0,3);
+  const el=document.getElementById('hero-strip');
+  el.innerHTML=strip.map(a=>{
+    const imgInner=a.cover
+      ? `<img src="${a.cover}" alt="${a.title}">`
+      : `<span>${a.emoji||'📰'}</span>`;
+    return`<div class="hero-strip-item" onclick="openArticle('${a.id}')">
+      <div class="hero-strip-img" style="${a.cover?'':'background:'+artThumbBg(a)}">${imgInner}</div>
+      <div class="hero-strip-overlay"></div>
+      <div class="hero-strip-content">
+        ${tagHTML(a.type)}
+        <div class="hero-strip-title">${a.title}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderHeroSidebar(arts){
+  const top=document.getElementById('hero-sb-top');
+  if(!top)return;
+  top.innerHTML=arts.slice(0,5).map((a,i)=>`
+    <div class="hero-sb-item" onclick="openArticle('${a.id}')">
+      <span class="hero-sb-num">0${i+1}</span>
+      <div class="hero-sb-item-title">${a.title}</div>
+    </div>`).join('');
+}
+
+function goToSlide(i){
+  carIdx=i;updateHeroMain(true);resetCarouselTimer();
+}
+function startCarouselTimer(){
+  carTimer=setInterval(()=>{carIdx=(carIdx+1)%carArts.length;updateHeroMain(true);},CAR_INTERVAL);
+}
+function resetCarouselTimer(){clearInterval(carTimer);startCarouselTimer();}
+
+// ══════════════════════════════════════
+//  HOME
+// ══════════════════════════════════════
+function renderHome(){
+  const arts=getArts();
+  buildCarousel();
+  // Latest 6
+  const latest=arts.filter(a=>a.type==='noticia'||a.type==='especial'||a.type==='rumor').slice(0,6);
+  document.getElementById('home-latest').innerHTML=latest.map(a=>latestCardHTML(a)).join('')||'<p style="color:var(--text3);font-size:13px">Sem notícias publicadas.</p>';
+  // Reviews 3
+  const reviews=arts.filter(a=>a.type==='review').slice(0,3);
+  document.getElementById('home-reviews').innerHTML=reviews.map(a=>articleCardHTML(a)).join('')||'<p style="color:var(--text3);font-size:13px">Sem reviews publicados.</p>';
+  // Widget: top 5
+  document.getElementById('widget-top').innerHTML=arts.slice(0,5).map((a,i)=>`
+    <div class="top-article" onclick="openArticle('${a.id}')">
+      <span class="top-num">0${i+1}</span>
+      <div><div class="top-art-title">${a.title}</div><div class="top-art-tag" style="margin-top:4px">${tagHTML(a.type)}</div></div>
+    </div>`).join('');
+  // Widget: cats
+  const cats=getCats();
+  // Footer cats
+  const footerCatsEl=document.getElementById('footer-cats');
+  if(footerCatsEl)footerCatsEl.innerHTML=cats.map(c=>`<span class="footer-link" onclick="filterByCat('${c.id}')">${c.emoji} ${c.name}</span>`).join('');
+  document.getElementById('widget-cats').innerHTML=cats.map(c=>`<button class="cat-pill" onclick="filterByCat('${c.id}')">${c.emoji} ${c.name}</button>`).join('');
+  // Widget: stats
+  const comments=getComs();
+  document.getElementById('widget-stats').innerHTML=`
+    <div class="stat-mini"><span class="stat-mini-label">Artigos publicados</span><span class="stat-mini-val">${arts.length}</span></div>
+    <div class="stat-mini"><span class="stat-mini-label">Reviews</span><span class="stat-mini-val">${arts.filter(a=>a.type==='review').length}</span></div>
+    <div class="stat-mini"><span class="stat-mini-label">Comentários</span><span class="stat-mini-val">${comments.length}</span></div>
+    <div class="stat-mini"><span class="stat-mini-label">Em destaque</span><span class="stat-mini-val">${arts.filter(a=>a.featured).length}</span></div>
+  `;
+}
+
+function filterByCat(catId){
+  catFilterNews=catId;
+  typeFilter='all';
+  showView('news');
+}
+
+// Latest news card HTML (home — horizontal, image left)
+function latestCardHTML(a){
+  const imgContent = a.cover
+    ? `<img src="${a.cover}" alt="${a.title}">`
+    : `<div class="card-scanlines"></div><span style="position:relative">${a.emoji||'📰'}</span>`;
+  const excerpt = (a.body||'').replace(/={3}[^=]+=+|^>/gm,'').replace(/\[score:[^\]]+\]/g,'').trim().slice(0,140);
+  return`<div class="latest-card" onclick="openArticle('${a.id}')">
+    <div class="latest-card-img">
+      ${imgContent}
+      <div class="latest-card-badges">
+        ${a.hot?`<span class="card-badge-hot">HOT 🔥</span>`:''}
+        ${a.featured?`<span class="card-badge-dest">★</span>`:''}
+      </div>
+    </div>
+    <div class="latest-card-body">
+      <div class="latest-card-top">
+        ${tagHTML(a.type)}
+        <span style="font-size:11px;color:var(--text3);font-family:var(--font-mono)">${catLabel(a.cat)}</span>
+      </div>
+      <div class="latest-card-title">${a.title}</div>
+      <div class="latest-card-excerpt">${excerpt||a.excerpt}</div>
+      <div class="latest-card-footer">
+        <span class="latest-card-meta">${a.author||'Redação'} · ${fmtDate(a.created)}</span>
+        <span class="latest-card-read">Continuar lendo →</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// Article card HTML
+function articleCardHTML(a){
+  const thumbInner=a.cover
+    ? `<img src="${a.cover}" alt="${a.title}" style="width:100%;height:100%;object-fit:cover;display:block">`
+    : `<div class="card-scanlines"></div><span style="font-size:48px;position:relative">${a.emoji||'📰'}</span>`;
+  return`<div class="article-card" onclick="openArticle('${a.id}')">
+    ${a.hot?`<div class="card-badge-hot">HOT 🔥</div>`:''}
+    ${a.featured?`<div class="card-badge-dest">★ DEST.</div>`:''}
+    <div class="article-card-thumb" style="background:${artThumbBg(a)}">
+      ${thumbInner}
+    </div>
+    <div class="article-card-body">
+      <div class="article-card-tag">${tagHTML(a.type)}</div>
+      <div class="article-card-title">${a.title}</div>
+      <div class="article-card-excerpt">${a.excerpt}</div>
+      <div class="article-card-footer">
+        <span class="article-card-meta">${a.author||'Redação'} · ${fmtDate(a.created)}</span>
+        <span class="article-card-read">Ler →</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════
+//  NEWS LIST PAGE
+// ══════════════════════════════════════
+let typeFilter='all';
+let catFilterNews='all';
+let newsPage=1;
+const newsPerPage=10;
+
+function setTypeFilter(t,el){
+  typeFilter=t;newsPage=1;
+  document.querySelectorAll('.type-pills .cat-pill').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderNewsList();
+}
+function buildNewsCatPills(){
+  const cats=getCats();
+  const el=document.getElementById('news-category-pills');
+  el.innerHTML=`<button class="cat-pill ${catFilterNews==='all'?'active':''}" onclick="setCatNews('all',this)">Todas plataformas</button>`+
+    cats.map(c=>`<button class="cat-pill ${catFilterNews===c.id?'active':''}" onclick="setCatNews('${c.id}',this)">${c.emoji} ${c.name}</button>`).join('');
+}
+function setCatNews(id,el){
+  catFilterNews=id;newsPage=1;
+  document.querySelectorAll('#news-category-pills .cat-pill').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderNewsList();
+}
+function filterNews(){newsPage=1;renderNewsList();}
+function renderNewsList(){
+  let arts=getArts();
+  const q=document.getElementById('news-search')?.value.toLowerCase()||'';
+  const sort=document.getElementById('news-sort')?.value||'novo';
+  if(typeFilter!=='all')arts=arts.filter(a=>a.type===typeFilter);
+  if(catFilterNews!=='all')arts=arts.filter(a=>a.cat===catFilterNews);
+  if(q)arts=arts.filter(a=>a.title.toLowerCase().includes(q)||a.excerpt.toLowerCase().includes(q)||(a.tags||[]).some(t=>t.toLowerCase().includes(q)));
+  if(sort==='destaque')arts.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
+  else if(sort==='titulo')arts.sort((a,b)=>a.title.localeCompare(b.title));
+  else arts.sort((a,b)=>b.created-a.created);
+  const total=arts.length;
+  const paged=arts.slice((newsPage-1)*newsPerPage,newsPage*newsPerPage);
+  const list=document.getElementById('news-list');
+  const empty=document.getElementById('news-empty');
+  if(!paged.length){list.innerHTML='';empty.style.display='block';}
+  else{
+    empty.style.display='none';
+    const rawItems=paged.map(a=>`
+      <div class="news-row" onclick="openArticle('${a.id}')">
+        <div class="news-row-thumb">
+          ${a.cover?`<img src="${a.cover}" alt="${a.title}">`:(a.emoji||'📰')}
+        </div>
+        <div class="news-row-body">
+          <div class="news-row-top">
+            ${tagHTML(a.type)}
+            ${a.hot?'<span style="font-size:9px;background:rgba(255,101,132,.2);color:#fb7185;padding:1px 6px;border-radius:3px;font-weight:700;font-family:var(--font-mono)">HOT</span>':''}
+            ${a.featured?'<span style="font-size:9px;background:rgba(245,158,11,.2);color:#fbbf24;padding:1px 6px;border-radius:3px;font-weight:700;font-family:var(--font-mono)">DEST.</span>':''}
+          </div>
+          <div class="news-row-title">${a.title}</div>
+          <div class="news-row-sub">
+            <span class="news-row-meta">${a.author||'Redação'}</span>
+            <span class="news-row-meta" style="color:var(--border2)">·</span>
+            <span class="news-row-meta">${fmtDate(a.created)}</span>
+            <span class="news-row-meta" style="color:var(--border2)">·</span>
+            <span class="news-row-meta">${catLabel(a.cat)}</span>
+          </div>
+        </div>
+        <div class="news-row-side">
+          <span class="news-row-arrow">›</span>
+        </div>
+      </div>`); list.innerHTML=injectNativeAds(rawItems).join('');
+  }
+  // pagination
+  const pages=Math.ceil(total/newsPerPage);
+  const pg=document.getElementById('news-pagination');
+  pg.innerHTML='';
+  if(pages>1){
+    for(let i=1;i<=pages;i++){
+      const b=document.createElement('button');
+      b.className='page-btn'+(i===newsPage?' active':'');
+      b.textContent=i;
+      b.onclick=()=>{newsPage=i;renderNewsList();window.scrollTo(0,0);};
+      pg.appendChild(b);
+    }
+  }
+}
+
+// Reviews page
+function renderReviewsPage(){
+  const arts=getArts().filter(a=>a.type==='review');
+  const grid=document.getElementById('reviews-grid');
+  const empty=document.getElementById('reviews-empty');
+  if(!arts.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  grid.innerHTML=arts.map(a=>articleCardHTML(a)).join('');
+}
+
+// ══════════════════════════════════════
+//  ARTICLE READER
+// ══════════════════════════════════════
+function openArticle(id){
+  const arts=getArts();
+  const a=arts.find(x=>x.id===id);
+  if(!a)return;
+  const comments=getComs().filter(c=>c.articleId===id);
+  // Parse body
+  function parseBody(text){
+    if(!text)return'';
+    return text.split('\n').map(line=>{
+      if(line.startsWith('=== ')&&line.endsWith(' ==='))return`<h3>${line.slice(4,-4)}</h3>`;
+      if(line.startsWith('> '))return`<blockquote>${line.slice(2)}</blockquote>`;
+      const scoreMatch=line.match(/\[score:([\d.]+)\]/);
+      if(scoreMatch){
+        const score=parseFloat(scoreMatch[1]);
+        const color=score>=9?'var(--success)':score>=7?'var(--accent4)':score>=5?'var(--accent)':'var(--danger)';
+        return`<div class="score-box"><div class="score-number" style="color:${color}">${score.toFixed(1)}</div><div><div class="score-label">Nota Final</div><div class="score-text">${scoreLabel(score)}</div></div></div>`;
+      }
+      if(line.trim())return`<p>${line}</p>`;
+      return'';
+    }).join('');
+  }
+  function scoreLabel(s){return s>=9.5?'Obra-Prima':s>=8.5?'Excelente':s>=7.5?'Muito Bom':s>=6.5?'Bom':s>=5?'Regular':'Decepcionante';}
+  const catLbl=catLabel(a.cat);
+  document.getElementById('reader-content').innerHTML=`
+    <div class="reader-eyebrow">${tagHTML(a.type)}<span style="font-size:12px;color:var(--text3)">${catLbl}</span></div>
+    <h1 class="reader-title">${a.title}</h1>
+    <div class="reader-meta">
+      <span>✍️ ${a.author||'Redação'}</span>
+      <span>${fmtDate(a.created)}</span>
+      ${a.game?`<span>🎮 ${a.game}</span>`:''}
+      ${(a.tags||[]).map(t=>`<span style="background:var(--bg3);border:1px solid var(--border);padding:2px 8px;border-radius:4px;font-size:11px">${t}</span>`).join('')}
+    </div>
+    ${a.cover
+      ? `<div style="width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin-bottom:28px;border:1px solid var(--border)"><img src="${a.cover}" alt="${a.title}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`
+      : `<div class="reader-emoji-hero">${a.emoji||'📰'}</div>`
+    }
+    <p style="font-size:16px;color:var(--text);line-height:1.7;font-weight:500;margin-bottom:24px;font-style:italic">${a.excerpt}</p>
+    <div class="reader-body">${parseBody(a.body)}</div>
+    <div class="comments-section">
+      <div class="sec-header" style="margin-bottom:16px"><div class="sec-title" style="font-size:13px">💬 COMENTÁRIOS <span>(${comments.length})</span></div><div class="sec-line"></div></div>
+      <div class="comment-form">
+        <input type="text" class="comment-name" placeholder="Seu nome..." id="comment-name-${id}">
+        <textarea class="comment-textarea" placeholder="Escreva seu comentário..." id="comment-text-${id}"></textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px">
+          <button class="btn btn-primary btn-sm" onclick="submitComment('${id}')">Enviar Comentário</button>
+        </div>
+      </div>
+      <div id="comments-list-${id}">
+        ${comments.map(c=>`<div class="comment-item"><div class="comment-author">👤 ${c.author||'Anônimo'}</div><div class="comment-text">${c.text}</div><div class="comment-date">${c.date}</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="reader-related">
+      <div class="sec-header" style="margin-bottom:14px"><div class="sec-title" style="font-size:13px">VEJA <span>TAMBÉM</span></div><div class="sec-line"></div></div>
+      <div class="related-grid">
+        ${arts.filter(x=>x.id!==id&&(x.cat===a.cat||x.type===a.type)).slice(0,3).map(x=>articleCardHTML(x)).join('')}
+      </div>
+    </div>
+  `;
+  showView('reader');
+}
+function closeReader(){showView(prevView==='reader'?'home':prevView);}
+
+function submitComment(articleId){
+  const nameEl=document.getElementById('comment-name-'+articleId);
+  const textEl=document.getElementById('comment-text-'+articleId);
+  const text=textEl?.value.trim();
+  const name=nameEl?.value.trim()||'Anônimo';
+  if(!text){toast('Escreva um comentário!','error');return;}
+  const comments=getComs();
+  const newC={id:uid(),articleId,author:name,text,date:new Date().toLocaleDateString('pt-BR')};
+  comments.push(newC);
+  setComs(comments);
+  // inject into DOM
+  const list=document.getElementById('comments-list-'+articleId);
+  const div=document.createElement('div');
+  div.className='comment-item';
+  div.innerHTML=`<div class="comment-author">👤 ${name}</div><div class="comment-text">${text}</div><div class="comment-date">${newC.date}</div>`;
+  list.appendChild(div);
+  if(textEl)textEl.value='';
+  if(nameEl)nameEl.value='';
+  toast('Comentário publicado!','success');
+}
+
+// Modal close (not used for main articles but kept for extensibility)
+function closeMod(e){if(!e||e.target===document.getElementById('modal-overlay'))document.getElementById('modal-overlay').classList.remove('open');}
+
+// ══════════════════════════════════════
+//  ADMIN
+// ══════════════════════════════════════
+function showAdminPanel(id,el){
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.side-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  if(id==='dashboard')renderDashboard();
+  if(id==='articles')renderArticlesTable();
+  if(id==='add'){resetArticleForm();populateCatSelect();}
+  if(id==='categories')renderCatsTable();
+  if(id==='comments')renderCommentsTable();
+  if(id==='settings')loadSettings();
+  if(id==='ads')loadAdsPanel();
+}
+function refreshAdmin(){showAdminPanel('dashboard',document.querySelector('.side-btn'));}
+function newArticle(){showAdminPanel('add',document.querySelectorAll('.side-btn')[2]);document.querySelectorAll('.side-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.side-btn')[2].classList.add('active');}
+
+function renderDashboard(){
+  const arts=getArts(),coms=getComs();
+  document.getElementById('d-arts').textContent=arts.length;
+  document.getElementById('d-dest').textContent=arts.filter(a=>a.featured).length;
+  document.getElementById('d-reviews').textContent=arts.filter(a=>a.type==='review').length;
+  document.getElementById('d-comments').textContent=coms.length;
+  // table
+  document.getElementById('dash-table').innerHTML=arts.slice(0,6).map(a=>`<tr>
+    <td style="font-size:18px">${a.emoji||'📰'}</td>
+    <td style="font-weight:500;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.title}</td>
+    <td>${tagHTML(a.type)}</td>
+    <td><span style="font-size:11px;color:var(--text2)">${catLabel(a.cat)}</span></td>
+    <td style="font-size:11px;color:var(--text3);font-family:var(--font-mono)">${fmtDate(a.created)}</td>
+  </tr>`).join('');
+  // type chart
+  const types=['noticia','review','analise','preview','rumor','guia','especial'];
+  document.getElementById('type-chart').innerHTML=types.map(t=>{
+    const count=arts.filter(a=>a.type===t).length;
+    return`<div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px;min-width:100px;text-align:center">
+      <div style="font-size:22px;margin-bottom:4px">${TYPE_LABELS[t].split(' ')[0]}</div>
+      <div style="font-family:var(--font-display);font-size:20px;color:var(--accent)">${count}</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:2px">${TYPE_LABELS[t].split(' ').slice(1).join(' ')}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderArticlesTable(){
+  const arts=getArts();
+  const tb=document.getElementById('articles-table');
+  const em=document.getElementById('articles-empty');
+  if(!arts.length){tb.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  tb.innerHTML=arts.map(a=>`<tr>
+    <td style="padding:8px 14px">
+      ${a.cover
+        ? `<img src="${a.cover}" alt="" style="width:56px;height:32px;object-fit:cover;border-radius:4px;display:block;border:1px solid var(--border)">`
+        : `<div style="width:56px;height:32px;background:${artThumbBg(a)};border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid var(--border)">${a.emoji||'📰'}</div>`}
+    </td>
+    <td style="font-weight:500;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.title}</td>
+    <td>${tagHTML(a.type)}</td>
+    <td style="font-size:11px;color:var(--text2)">${catLabel(a.cat)}</td>
+    <td>${a.featured?'<span style="color:var(--accent)">★</span>':'<span style="color:var(--text3)">—</span>'}</td>
+    <td style="font-size:11px;color:var(--text3);font-family:var(--font-mono)">${fmtDate(a.created)}</td>
+    <td><div class="tbl-actions">
+      <button class="btn btn-outline btn-sm" onclick="editArticle('${a.id}')">✏️</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteArticle('${a.id}')">🗑️</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+function renderCatsTable(){
+  const cats=getCats(),arts=getArts();
+  document.getElementById('cats-table').innerHTML=cats.map(c=>{
+    const count=arts.filter(a=>a.cat===c.id).length;
+    return`<tr>
+      <td>${c.emoji}</td>
+      <td style="font-weight:500">${c.name}</td>
+      <td style="color:var(--text2)">${count}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteCategory('${c.id}')">🗑️</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderCommentsTable(){
+  const coms=getComs(),arts=getArts();
+  const tb=document.getElementById('comments-table');
+  const em=document.getElementById('comments-empty');
+  if(!coms.length){tb.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  tb.innerHTML=coms.map(c=>{
+    const a=arts.find(x=>x.id===c.articleId);
+    return`<tr>
+      <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px">${a?a.title:'—'}</td>
+      <td style="font-weight:500">${c.author||'Anônimo'}</td>
+      <td style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2);font-size:12px">${c.text}</td>
+      <td style="font-size:11px;color:var(--text3);font-family:var(--font-mono)">${c.date}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteComment('${c.id}')">🗑️</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════
+//  COVER IMAGE PROCESSING
+//  Resolucao padrao: 1280x720px (16:9)
+// ══════════════════════════════════════
+const COVER_W=1280,COVER_H=720,COVER_Q=0.88;
+
+function resizeImageToCanvas(file,cb){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas');
+      canvas.width=COVER_W;canvas.height=COVER_H;
+      const ctx=canvas.getContext('2d');
+      // Cover-fit: scale and center-crop to 1280x720
+      const srcRatio=img.width/img.height;
+      const dstRatio=COVER_W/COVER_H;
+      let sx,sy,sw,sh;
+      if(srcRatio>dstRatio){sw=img.height*dstRatio;sh=img.height;sx=(img.width-sw)/2;sy=0;}
+      else{sw=img.width;sh=img.width/dstRatio;sx=0;sy=(img.height-sh)/2;}
+      ctx.drawImage(img,sx,sy,sw,sh,0,0,COVER_W,COVER_H);
+      const data=canvas.toDataURL('image/jpeg',COVER_Q);
+      cb(data,img.width,img.height);
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleCoverFile(file){
+  if(!file)return;
+  if(!file.type.startsWith('image/')){toast('Selecione um arquivo de imagem!','error');return;}
+  if(file.size>12*1024*1024){toast('Imagem muito grande (máx 12MB)','error');return;}
+  resizeImageToCanvas(file,(data,ow,oh)=>{
+    document.getElementById('f-cover-data').value=data;
+    const img=document.getElementById('cover-preview-img');
+    img.src=data;
+    document.getElementById('cover-preview-wrap').style.display='block';
+    document.getElementById('cover-drop-hint').style.display='none';
+    document.getElementById('cover-preview-info').textContent=`Original: ${ow}×${oh}px → Redimensionada para ${COVER_W}×${COVER_H}px`;
+    document.getElementById('cover-drop-zone').style.borderColor='var(--accent)';
+  });
+}
+
+function handleCoverDrop(e){
+  e.preventDefault();
+  document.getElementById('cover-drop-zone').style.borderColor='var(--border2)';
+  const file=e.dataTransfer.files[0];
+  if(file)handleCoverFile(file);
+}
+
+function clearCover(){
+  document.getElementById('f-cover-data').value='';
+  document.getElementById('f-cover').value='';
+  document.getElementById('cover-preview-img').src='';
+  document.getElementById('cover-preview-wrap').style.display='none';
+  document.getElementById('cover-drop-hint').style.display='block';
+  document.getElementById('cover-drop-zone').style.borderColor='var(--border2)';
+}
+
+function setCoverPreviewFromData(data){
+  if(!data){clearCover();return;}
+  document.getElementById('f-cover-data').value=data;
+  const img=document.getElementById('cover-preview-img');
+  img.src=data;
+  document.getElementById('cover-preview-wrap').style.display='block';
+  document.getElementById('cover-drop-hint').style.display='none';
+  document.getElementById('cover-preview-info').textContent=`Capa atual: ${COVER_W}×${COVER_H}px`;
+  document.getElementById('cover-drop-zone').style.borderColor='var(--accent)';
+}
+
+// ══════════════════════════════════════
+//  ARTICLE CRUD
+// ══════════════════════════════════════
+function populateCatSelect(){
+  const cats=getCats();
+  document.getElementById('f-cat').innerHTML='<option value="">Selecione...</option>'+cats.map(c=>`<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+}
+function setEmoji(e){
+  document.getElementById('f-emoji').value=e;
+  document.querySelectorAll('.ep-btn').forEach(b=>b.classList.toggle('selected',b.textContent===e));
+}
+function resetArticleForm(){
+  document.getElementById('edit-id').value='';
+  document.getElementById('add-title').textContent='✏️ Novo Artigo';
+  ['f-title','f-excerpt','f-body','f-author','f-tags','f-game','f-emoji'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('f-type').value='';
+  document.getElementById('f-color').value='#0f0f30';
+  document.getElementById('f-featured').checked=false;
+  document.getElementById('f-hot').checked=false;
+  document.querySelectorAll('.ep-btn').forEach(b=>b.classList.remove('selected'));
+  clearCover();
+  populateCatSelect();
+}
+function editArticle(id){
+  const a=getArts().find(x=>x.id===id);
+  if(!a)return;
+  newArticle();
+  setTimeout(()=>{
+    document.getElementById('edit-id').value=id;
+    document.getElementById('add-title').textContent='✏️ Editar Artigo';
+    document.getElementById('f-title').value=a.title;
+    document.getElementById('f-type').value=a.type;
+    document.getElementById('f-emoji').value=a.emoji||'';
+    document.getElementById('f-color').value=a.color||'#0f0f30';
+    document.getElementById('f-author').value=a.author||'';
+    document.getElementById('f-excerpt').value=a.excerpt;
+    document.getElementById('f-body').value=a.body||'';
+    document.getElementById('f-tags').value=(a.tags||[]).join(', ');
+    document.getElementById('f-game').value=a.game||'';
+    document.getElementById('f-featured').checked=a.featured;
+    document.getElementById('f-hot').checked=a.hot;
+    populateCatSelect();
+    document.getElementById('f-cat').value=a.cat;
+    document.querySelectorAll('.ep-btn').forEach(b=>b.classList.toggle('selected',b.textContent===a.emoji));
+    setCoverPreviewFromData(a.cover||'');
+  },50);
+}
+function saveArticle(){
+  const title=document.getElementById('f-title').value.trim();
+  const type=document.getElementById('f-type').value;
+  const cat=document.getElementById('f-cat').value;
+  const excerpt=document.getElementById('f-excerpt').value.trim();
+  const body=document.getElementById('f-body').value.trim();
+  if(!title||!type||!cat||!excerpt){toast('Preencha os campos obrigatórios!','error');return;}
+  const arts=getArts();
+  const editId=document.getElementById('edit-id').value;
+  const tagsRaw=document.getElementById('f-tags').value;
+  const coverData=document.getElementById('f-cover-data').value||'';
+  const data={
+    title,type,cat,excerpt,body,
+    emoji:document.getElementById('f-emoji').value||'📰',
+    color:document.getElementById('f-color').value||'#0f0f30',
+    author:document.getElementById('f-author').value.trim(),
+    tags:tagsRaw?tagsRaw.split(',').map(t=>t.trim()).filter(Boolean):[],
+    game:document.getElementById('f-game').value.trim(),
+    featured:document.getElementById('f-featured').checked,
+    hot:document.getElementById('f-hot').checked,
+    cover:coverData||null,
+  };
+  if(editId){
+    const i=arts.findIndex(a=>a.id===editId);
+    if(i>=0){arts[i]={...arts[i],...data};setArts(arts);toast('Artigo atualizado!','success');}
+  }else{
+    arts.unshift({id:uid(),...data,created:Date.now()});
+    setArts(arts);toast('Artigo publicado!','success');
+  }
+  resetArticleForm();
+  showAdminPanel('articles',document.querySelectorAll('.side-btn')[1]);
+  document.querySelectorAll('.side-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.side-btn')[1].classList.add('active');
+  renderArticlesTable();
+  buildTicker();
+}
+function deleteArticle(id){
+  if(!confirm('Excluir este artigo?'))return;
+  setArts(getArts().filter(a=>a.id!==id));
+  setComs(getComs().filter(c=>c.articleId!==id));
+  toast('Artigo excluído.','success');
+  renderArticlesTable();
+  renderDashboard();
+  buildTicker();
+}
+
+// ══════════════════════════════════════
+//  CATEGORY CRUD
+// ══════════════════════════════════════
+function addCategory(){
+  const name=document.getElementById('cat-name').value.trim();
+  const emoji=document.getElementById('cat-emoji').value.trim()||'📂';
+  if(!name){toast('Digite o nome!','error');return;}
+  const id=name.toLowerCase().replace(/\s+/g,'_').replace(/[^a-z0-9_]/g,'');
+  const cats=getCats();
+  if(cats.find(c=>c.id===id)){toast('Já existe!','error');return;}
+  cats.push({id,name,emoji});
+  setCats(cats);
+  document.getElementById('cat-name').value='';
+  document.getElementById('cat-emoji').value='';
+  toast('Categoria adicionada!','success');
+  renderCatsTable();
+}
+function deleteCategory(id){
+  if(!confirm('Excluir categoria?'))return;
+  setCats(getCats().filter(c=>c.id!==id));
+  toast('Excluída.','success');
+  renderCatsTable();
+}
+
+// ══════════════════════════════════════
+//  COMMENT CRUD
+// ══════════════════════════════════════
+function deleteComment(id){
+  if(!confirm('Excluir comentário?'))return;
+  setComs(getComs().filter(c=>c.id!==id));
+  toast('Comentário excluído.','success');
+  renderCommentsTable();
+  renderDashboard();
+}
+
+// ══════════════════════════════════════
+//  SETTINGS
+// ══════════════════════════════════════
+function loadSettings(){const s=getSettings();const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||'';}; set('s-name',s.name);set('s-slogan',s.slogan);set('s-admin-user',s.adminUser);}
+function saveSettings(){
+  const s=getSettings();
+  const newUser=document.getElementById('s-admin-user')?.value.trim()||s.adminUser||'admin';
+  const newPass=document.getElementById('s-admin-pass')?.value||'';
+  setSettings({
+    name:document.getElementById('s-name').value||s.name,
+    slogan:document.getElementById('s-slogan').value||s.slogan,
+    adminUser:newUser,
+    adminPass:newPass||s.adminPass||'admin123',
+  });
+  toast('Configurações salvas!','success');
+}
+function clearAll(){
+  if(!confirm('Apagar TODOS os dados?'))return;
+  ['nx_articles','nx_cats','nx_comments','nx_settings','nx_seeded'].forEach(k=>localStorage.removeItem(k));
+  toast('Dados apagados.','success');
+  setTimeout(()=>location.reload(),700);
+}
+
+
+
+// ══════════════════════════════════════
+//  ADVERTISING
+// ══════════════════════════════════════
+const getAds=()=>DB.get('ads')||{
+  left:{on:false,code:''},
+  right:{on:false,code:''},
+  leader:{on:false,code:''},
+  sidebar:{on:false,code:''},
+  bottom:{on:false,code:''},
+  native:{on:false,title:'',desc:'',url:'',emoji:'📢',label:'Patrocinado'},
+};
+const setAds=v=>DB.set('ads',v);
+
+function saveAds(){
+  setAds({
+    left:{on:document.getElementById('ad-left-on')?.checked||false,code:document.getElementById('ad-left-code')?.value||''},
+    right:{on:document.getElementById('ad-right-on')?.checked||false,code:document.getElementById('ad-right-code')?.value||''},
+    leader:{on:document.getElementById('ad-leader-on')?.checked||false,code:document.getElementById('ad-leader-code')?.value||''},
+    sidebar:{on:document.getElementById('ad-sidebar-on')?.checked||false,code:document.getElementById('ad-sidebar-code')?.value||''},
+    bottom:{on:document.getElementById('ad-bottom-on')?.checked||false,code:document.getElementById('ad-bottom-code')?.value||''},
+    native:{
+      on:document.getElementById('ad-native-on')?.checked||false,
+      title:document.getElementById('ad-native-title')?.value||'',
+      desc:document.getElementById('ad-native-desc')?.value||'',
+      url:document.getElementById('ad-native-url')?.value||'',
+      emoji:document.getElementById('ad-native-emoji')?.value||'📢',
+      label:document.getElementById('ad-native-label')?.value||'Patrocinado',
+    },
+  });
+  renderAds();
+}
+
+function loadAdsPanel(){
+  const a=getAds();
+  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.value=val;};
+  const chk=(id,val)=>{const el=document.getElementById(id);if(el)el.checked=val;};
+  chk('ad-left-on',a.left?.on); set('ad-left-code',a.left?.code||'');
+  chk('ad-right-on',a.right?.on); set('ad-right-code',a.right?.code||'');
+  chk('ad-leader-on',a.leader?.on); set('ad-leader-code',a.leader?.code||'');
+  chk('ad-sidebar-on',a.sidebar?.on); set('ad-sidebar-code',a.sidebar?.code||'');
+  chk('ad-bottom-on',a.bottom?.on); set('ad-bottom-code',a.bottom?.code||'');
+  chk('ad-native-on',a.native.on);
+  set('ad-native-title',a.native.title); set('ad-native-desc',a.native.desc);
+  set('ad-native-url',a.native.url); set('ad-native-emoji',a.native.emoji);
+  set('ad-native-label',a.native.label);
+  ['left','right','leader','sidebar','bottom'].forEach(k=>previewAd(k));
+}
+
+function previewAd(slot){
+  const codeMap={left:'ad-left-code',right:'ad-right-code',leader:'ad-leader-code',sidebar:'ad-sidebar-code',bottom:'ad-bottom-code'};
+  const previewMap={left:'ad-preview-left',right:'ad-preview-right',leader:'ad-preview-leader',sidebar:'ad-preview-sidebar',bottom:'ad-preview-bottom'};
+  const code=document.getElementById(codeMap[slot])?.value||'';
+  const box=document.getElementById(previewMap[slot]);
+  if(!box)return;
+  box.innerHTML=code||'<span style="color:var(--text3)">Pré-visualização aparecerá aqui</span>';
+}
+
+function adPlaceholderHTML(label,size){
+  return`<div class="ad-slot-placeholder"><div class="ad-slot-icon">📢</div><div class="ad-slot-label">${label}</div><div class="ad-slot-size">${size}</div></div>`;
+}
+
+function renderAds(){
+  const a=getAds();
+
+  // Left side columns (all views)
+  const LEFT_SIDE_IDS=['ad-side-home-l-top','ad-side-news-l-top','ad-side-rev-l-top','ad-side-reader-l-top'];
+  LEFT_SIDE_IDS.forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    if(a.left?.on&&a.left?.code){el.classList.add('has-ad');el.innerHTML=a.left.code;}
+    else{el.classList.remove('has-ad');el.innerHTML='<div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div>';}
+  });
+  // Right side columns (all views)
+  const RIGHT_SIDE_IDS=['ad-side-home-r-top','ad-side-news-r-top','ad-side-rev-r-top','ad-side-reader-r-top'];
+  RIGHT_SIDE_IDS.forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    if(a.right?.on&&a.right?.code){el.classList.add('has-ad');el.innerHTML=a.right.code;}
+    else{el.classList.remove('has-ad');el.innerHTML='<div class="ad-slot-icon">📢</div><div class="ad-slot-label">Publicidade</div><div class="ad-slot-size">180 × 476</div>';}
+  });
+  // Leaderboard (hero top bar)
+  const slotLdr=document.getElementById('ad-slot-leaderboard');
+  if(slotLdr){
+    if(a.leader.on&&a.leader.code){slotLdr.classList.add('has-ad');slotLdr.innerHTML=a.leader.code;}
+    else{slotLdr.classList.remove('has-ad');slotLdr.innerHTML=adPlaceholderHTML('728 × 90 — Leaderboard','');}
+  }
+  // Sidebar rectangle (hero right col)
+  const slotSb=document.getElementById('ad-slot-sidebar');
+  if(slotSb){
+    if(a.sidebar.on&&a.sidebar.code){slotSb.classList.add('has-ad');slotSb.innerHTML=a.sidebar.code;}
+    else{slotSb.classList.remove('has-ad');slotSb.innerHTML=adPlaceholderHTML('Publicidade','300 × 250');}
+  }
+  // Footer banner
+  const slotFoot=document.getElementById('ad-slot-footer');
+  if(slotFoot){
+    const af=getAds();
+    if(af.bottom?.on&&af.bottom?.code){slotFoot.classList.add('has-ad');slotFoot.innerHTML=af.bottom.code;}
+    else{slotFoot.classList.remove('has-ad');slotFoot.innerHTML='<div class="ad-slot-placeholder" style="flex-direction:row;gap:8px"><div class="ad-slot-icon" style="font-size:14px">📢</div><div class="ad-slot-label">728 × 90 — Banner Rodapé</div></div>';}
+  }
+  // Bottom banner
+  const slotBot=document.getElementById('ad-slot-bottom-banner');
+  if(slotBot){
+    if(a.bottom&&a.bottom.on&&a.bottom.code){slotBot.classList.add('has-ad');slotBot.innerHTML=a.bottom.code;}
+    else{slotBot.classList.remove('has-ad');slotBot.innerHTML=adPlaceholderHTML('Banner','900 × 60');}
+  }
+}
+
+// Inject native ad into news list every N items
+function injectNativeAds(items){
+  const a=getAds();
+  if(!a.native.on||!a.native.title)return items;
+  const nativeHTML=`<div class="ad-native-row" ${a.native.url?`onclick="window.open('${a.native.url}','_blank')" style="cursor:pointer"`:''}> 
+    <div class="ad-native-thumb">${a.native.emoji||'📢'}</div>
+    <div class="ad-native-body">
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:3px">
+        <span class="ad-native-label">${a.native.label||'Patrocinado'}</span>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.native.title}</div>
+      <div style="font-size:11px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.native.desc}</div>
+    </div>
+    <div style="flex-shrink:0;color:var(--text3);font-size:13px">›</div>
+  </div>`;
+  const STEP=5;
+  const result=[];
+  items.forEach((item,i)=>{result.push(item);if((i+1)%STEP===0&&i<items.length-1)result.push(nativeHTML);});
+  return result;
+}
+
+// ══════════════════════════════════════
+//  THEMES
+// ══════════════════════════════════════
+const THEME_META={
+  dark:{label:'Escuro',icon:'🌙',desc:'Tema escuro — visual noturno'},
+  light:{label:'Claro',icon:'☀️',desc:'Tema claro — visual diurno'},
+  steam:{label:'Steam',icon:'🎮',desc:'Inspirado na Steam — azul aço'},
+  xbox:{label:'Xbox',icon:'🟢',desc:'Inspirado no Xbox — verde carbono'},
+  playstation:{label:'PlayStation',icon:'🔵',desc:'Inspirado no PlayStation — azul cobalto'},
+  switch:{label:'Nintendo Switch',icon:'🔴',desc:'Inspirado no Switch — vermelho intenso'},
+};
+let toastThemeTimeout=null;
+function setTheme(name,el){
+  document.documentElement.dataset.theme=name;
+  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  localStorage.setItem('nx_theme',name);
+  // Update hero glow colors
+  updateGlowColors(name);
+  // Show tooltip
+  const meta=THEME_META[name]||THEME_META.dark;
+  const tt=document.getElementById('theme-tooltip');
+  tt.innerHTML=`${meta.icon} <strong>${meta.label}</strong> <span style="color:var(--text3)">${meta.desc}</span>`;
+  tt.classList.add('show');
+  clearTimeout(toastThemeTimeout);
+  toastThemeTimeout=setTimeout(()=>tt.classList.remove('show'),2200);
+  // Persist topbar bg to match theme
+  updateTopbarBg(name);
+}
+function updateGlowColors(theme){
+  // Update carousel progress bar color to match theme accent via CSS variable — handled by var(--accent)
+}
+function updateTopbarBg(theme){
+  const bgs={
+    dark:'rgba(17,19,24,.95)',
+    light:'rgba(240,242,245,.96)',
+    steam:'rgba(23,26,33,.96)',
+    xbox:'rgba(10,15,10,.96)',
+    playstation:'rgba(7,7,26,.96)',
+    switch:'rgba(26,10,10,.96)',
+  };
+  document.getElementById('topbar').style.background=bgs[theme]||bgs.dark;
+}
+function loadSavedTheme(){
+  const saved=localStorage.getItem('nx_theme')||'dark';
+  const btn=document.querySelector(`.theme-btn[data-t="${saved}"]`);
+  setTheme(saved,btn);
+}
+
+// ══════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════
+(function init(){
+  loadSavedTheme();
+  renderAds();
+  if(!DB.get('articles')||getArts().length===0){
+    if(!DB.get('seeded')){
+      DB.set('seeded',true);
+      seedData();
+      return;
+    }
+  }
+  buildTicker();
+  renderHome();
+  buildNewsCatPills();
+})();
+
+// Update footer year
+(function(){
+  const el=document.getElementById('footer-copy');
+  const s=getSettings();
+  if(el)el.textContent=`© ${new Date().getFullYear()} ${s.name||'NXNews'} · Todos os direitos reservados`;
+  // Sync footer theme buttons
+  const t2=localStorage.getItem('nx_theme')||'dark';
+  document.querySelectorAll('.footer-theme-row .theme-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.t===t2);
+  });
+})();
+</script>
+</body>
+</html>
